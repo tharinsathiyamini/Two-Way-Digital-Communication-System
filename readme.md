@@ -1,4 +1,4 @@
-# SDR Node Chat — Multi-Node 868 MHz BPSK Mesh Transceiver
+# SDR Node Chat - Multi-Node 868 MHz BPSK Mesh Transceiver
 
 ![GNU Radio](https://img.shields.io/badge/GNU%20Radio-3.10%2B-orange)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
