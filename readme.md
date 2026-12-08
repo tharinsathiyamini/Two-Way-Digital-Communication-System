@@ -5,7 +5,7 @@
 ![Frequency](https://img.shields.io/badge/RF-868%20MHz%20DBPSK-green)
 ![Encryption](https://img.shields.io/badge/Security-AES--128--GCM-red)
 
-A custom off-grid, multi-node digital communication transceiver built with **GNU Radio** and **Python**, operating at **868 MHz (300 kbit/s differential BPSK)**. The system provides reliable multi-node text messaging, binary file transfers (images, audio, documents), automatic peer discovery, end-to-end **AES-128-GCM** authenticated encryption, **adaptive per-peer Forward Error Correction (FEC)**, and a local browser-based chat interface (`SDR Node Chat`).
+A custom off-grid, multi-node digital communication transceiver built with **GNU Radio** and **Python**, operating at **868 MHz (300 kbit/s differential BPSK)**. The system provides reliable multi-node text messaging, file transfers (images, audio, documents), automatic peer discovery, end-to-end **AES-128-GCM** authenticated encryption, **adaptive per-peer Forward Error Correction (FEC)**, and a local browser-based chat interface (`SDR Node Chat`).
 
 ---
 
@@ -43,11 +43,8 @@ A custom off-grid, multi-node digital communication transceiver built with **GNU
 ```text
 .
 ├── Codes/                  # GNU Radio flowgraphs (.grc), Python epy_blocks, protocol stack & web UI
-├── Documents/              # Technical documentation, design reports, and presentation slides
-├── Images/                 # Architecture diagram, frame structure diagram, and chat UI screenshot
-│   ├── System_Architecture.png
-│   ├── Packet_Structure.png
-│   └── Chat_App.png
+├── Documents/              # Technical documentation and presentation slides
+├── Images/
 └── README.md
 ```
 
@@ -55,16 +52,16 @@ A custom off-grid, multi-node digital communication transceiver built with **GNU
 
 ## System Architecture
 
-The transceiver pairs a GNU Radio DBPSK physical-layer chain with modular Python Embedded Blocks (`epy_blocks`) implementing the full link, security, transport, and application layers.
+The transceiver pairs a GNU Radio BPSK physical-layer chain with modular Python Embedded Blocks (`epy_blocks`) implementing the full link, security, transport, and application layers.
 
 ![System Architecture](Images/System_Architecture.png)
 
 ### End-to-End Pipeline
 
 * **Transmit Path:**
-  `Dashboard` / `Peer Manager` → `Text MAC` / `File MAC` → `Frame Builder` *(AES-128-GCM + CRC-32)* → `TX Scheduler` *(CSMA/CA + Adaptive FEC + `3× MODE` + HDLC Byte-Stuffing)* → `Burst Padder` → GNU Radio DBPSK Modulator → SDR TX (868 MHz)
+  `Dashboard` / `Peer Manager` → `Text MAC` / `File MAC` → `Frame Builder` *(AES-128-GCM + CRC-32)* → `TX Scheduler` *(CSMA/CA + Adaptive FEC + `3× MODE` + HDLC Byte-Stuffing)* → `Burst Padder` → GNU Radio BPSK Modulator → SDR TX (868 MHz)
 * **Receive Path:**
-  SDR RX (868 MHz) → GNU Radio DBPSK Demodulator → `Deframer` *(Destuffing + `3× MODE` Majority Vote + De-interleaver & Viterbi + CRC-32 + AES-128-GCM Decrypt)* → `Text MAC` / `File MAC` / `Peer Manager` / `Link Adapter` → `Dashboard`
+  SDR RX (868 MHz) → GNU Radio BPSK Demodulator → `Deframer` *(Destuffing + `3× MODE` Majority Vote + De-interleaver & Viterbi + CRC-32 + AES-128-GCM Decrypt)* → `Text MAC` / `File MAC` / `Peer Manager` / `Link Adapter` → `Dashboard`
 
 ### Key Software Modules
 
@@ -98,7 +95,7 @@ All multi-byte fields are **big-endian**. Encapsulation is strictly layered so r
 | **BODY (Encrypted)** | `BLEN (2 B)` \| `DATA` \| `random pad` \| `GCM TAG (16 B)` | `47–239 B` | Encrypted user payloads (`TEXT`, `FILE_START`, `FILE_CHUNK`; max `221 B` data) |
 | **BODY (Plain)** | `BLEN (2 B)` \| `DATA` \| `random pad` | `47–239 B` | Unencrypted control frames (`ACK`, `HELLO`, `HELLO_REPLY`; max `237 B` data) |
 
-### 13-Byte Header Format (`>BBBHII`)
+### 13-Byte Header Format
 
 | Offset | Field | Size | Description |
 | :--- | :--- | :--- | :--- |
@@ -184,7 +181,7 @@ Each node runs a local web interface at `http://127.0.0.1:8080` for real-time ch
 
 ### Prerequisites
 
-* **Hardware:** Analog Devices ADALM-PLUTO (PlutoSDR) or compatible `gr-iio` SDR transceiver with 868 MHz antennas
+* **Hardware:** Analog Devices (ANTSDR) or compatible `gr-iio` SDR transceiver with 868 MHz antennas
 * **Software:**
   * GNU Radio `3.10+` with `gr-iio`
   * Python `3.9+`
