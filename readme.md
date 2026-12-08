@@ -173,7 +173,7 @@ When a peer's RF link degrades, `Link Adapter` enables FEC for that specific pee
 
 Each node runs a local web interface at `http://127.0.0.1:8080` for real-time chatting, file/image/audio transfer, and live link diagnostics (online peers, noise floor in `dB idle`, per-peer FEC state, channel damage percentage, and retransmission count).
 
-![SDR Node Chat Interface](Images/Chat _App.jpeg)
+![SDR Node Chat Interface](Images/Chat_App.jpeg)
 
 ---
 
