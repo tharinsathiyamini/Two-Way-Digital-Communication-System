@@ -221,4 +221,4 @@ Each node runs a local web interface at `http://127.0.0.1:8080` for real-time ch
 
 ## Documentation
 
-Full technical reports, protocol specifications, and presentation materials are available in the [`Documents/`](Documents/) directory.
+Project Description and presentation materials are available in the [`Documents/`](Documents/) directory.
