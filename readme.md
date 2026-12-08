@@ -54,7 +54,7 @@ A custom off-grid, multi-node digital communication transceiver built with **GNU
 
 The transceiver pairs a GNU Radio BPSK physical-layer chain with modular Python Embedded Blocks (`epy_blocks`) implementing the full link, security, transport, and application layers.
 
-![System Architecture](Images/System Architecture.jpeg)
+![System Architecture](Images/System_Architecture.jpeg)
 
 ### End-to-End Pipeline
 
@@ -82,7 +82,7 @@ The transceiver pairs a GNU Radio BPSK physical-layer chain with modular Python 
 
 All multi-byte fields are **big-endian**. Encapsulation is strictly layered so receivers can filter addresses and reconstruct decryption nonces before decrypting, while allowing `TX Scheduler` to toggle FEC on retransmissions without invalidating the cryptographic tag.
 
-![Over-the-Air Frame Structure](Images/Packet Structure.jpeg)
+![Over-the-Air Frame Structure](Images/Packet_Structure.jpeg)
 
 ### Layer Breakdown
 
@@ -173,7 +173,7 @@ When a peer's RF link degrades, `Link Adapter` enables FEC for that specific pee
 
 Each node runs a local web interface at `http://127.0.0.1:8080` for real-time chatting, file/image/audio transfer, and live link diagnostics (online peers, noise floor in `dB idle`, per-peer FEC state, channel damage percentage, and retransmission count).
 
-![SDR Node Chat Interface](Images/Chat App.jpeg)
+![SDR Node Chat Interface](Images/Chat_App.jpeg)
 
 ---
 
