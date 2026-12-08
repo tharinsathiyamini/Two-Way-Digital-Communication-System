@@ -122,11 +122,15 @@ All multi-byte fields are **big-endian**. Encapsulation is strictly layered so r
 
 * **AEAD Confidentiality & Integrity:** User data frames (`MODE.ENC = 1`) are encrypted in CTR mode (zero block-alignment padding) and authenticated with a **16-byte (128-bit) GHASH tag** using a shared 16-byte key (`node.key`). Control frames remain plaintext (CRC-32 protected) to keep discovery and ACKs lightweight.
 * **Zero-Overhead Nonce Construction:** Both sender and receiver locally assemble the standard 12-byte (96-bit) nonce directly from header fields plus 3 zero-padding bytes:
-  $$\text{Nonce (12 B)} = \text{SRC (1 B)} \mid \text{BOOT (4 B)} \mid \text{CTR (4 B)} \mid \texttt{00 00 00 (3 B)}$$
+  ```text
+  Nonce (12 B) = SRC (1 B) | BOOT (4 B) | CTR (4 B) | 00 00 00 (3 B)
+  ```
   Because `SRC` is unique per node, `BOOT` is freshly randomized per startup, and `CTR` increments monotonically (refusing to seal at $2^{32}-1$), a `(key, nonce)` pair is never reused.
 * **Tamper-Proof Headers via AAD:** The plaintext header and mode flags are authenticated without encryption using:
-  $$\text{AAD (14 B)} = (\texttt{MODE} \mathbin{\&} \texttt{0xFE}) \mid \texttt{HEADER (13 B)}$$
-  Masking out bit 0 (`MODE.FEC`) allows `TX Scheduler` to flip FEC ON or OFF on retransmissions of an already-sealed `INNER` frame without re-encrypting, burning a new nonce, or breaking the GCM tag.
+  ```text
+  AAD (14 B) = (MODE & 0xFE) | HEADER (13 B)
+  ```
+Masking out bit 0 (`MODE.FEC`) allows `TX Scheduler` to flip FEC ON or OFF on retransmissions of an already-sealed `INNER` frame without re-encrypting, burning a new nonce, or breaking the GCM tag.
 * **Separation of RF Noise vs. Authentication Failures:** `CRC-32` wraps `HEADER | BODY` outside encryption and is verified first in `Deframer`. Corrupted RF frames are discarded as `drop_crc` (driving adaptive FEC), while wrong keys or tampered packets fail GCM verification as `drop_auth`.
 
 ---
