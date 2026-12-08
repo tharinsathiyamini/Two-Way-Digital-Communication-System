@@ -1,0 +1,2489 @@
+options:
+  parameters:
+    alias: ''
+    author: tharinsa
+    catch_exceptions: 'True'
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_linking: dynamic
+    generate_options: qt_gui
+    generator_class_name: PythonQtGuiGenerator
+    generator_module: gnuradio.grc.workflows.python_qt_gui
+    hier_block_src_path: '.:'
+    id: BPSK_merged
+    max_nouts: '0'
+    output_language: python
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    thread_safe_setters: ''
+    title: BPSK_merged
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: constel
+  id: variable_constellation
+  parameters:
+    comment: ''
+    const_points: '[-1-1j, -1+1j, 1+1j, 1-1j]'
+    dims: '1'
+    normalization: digital.constellation.AMPLITUDE_NORMALIZATION
+    npwr: '1.0'
+    precision: '8'
+    rot_sym: '4'
+    soft_dec_lut: None
+    sym_map: '[0, 1, 3, 2]'
+    type: bpsk
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [376, 24.0]
+    rotation: 0
+    state: enabled
+- name: hdr
+  id: variable
+  parameters:
+    comment: ''
+    value: digital.header_format_default(digital.packet_utils.default_access_code,
+      0)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [544, 24.0]
+    rotation: 0
+    state: true
+- name: max_payload
+  id: variable
+  parameters:
+    comment: ''
+    value: '256'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [520, 144.0]
+    rotation: 0
+    state: enabled
+- name: min_payload
+  id: variable
+  parameters:
+    comment: ''
+    value: '64'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [392, 144.0]
+    rotation: 0
+    state: enabled
+- name: own_id
+  id: variable
+  parameters:
+    comment: THIS device ID - different on every node (1..99)
+    value: '6'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 144.0]
+    rotation: 0
+    state: enabled
+- name: postamble_size
+  id: variable
+  parameters:
+    comment: ''
+    value: '16'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [264, 144.0]
+    rotation: 0
+    state: true
+- name: preamble_size
+  id: variable
+  parameters:
+    comment: ''
+    value: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [136, 144.0]
+    rotation: 0
+    state: enabled
+- name: project_dir
+  id: variable
+  parameters:
+    comment: Folder with frame.py, pdu_util.py, link.py ... and node.key
+    value: '"/run/media/tharinsa/New Volume/CDP_Merged_new (Copy 2)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 24.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '1200000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [192, 24.0]
+    rotation: 0
+    state: enabled
+- name: sps
+  id: variable
+  parameters:
+    comment: ''
+    value: '4'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [296, 24.0]
+    rotation: 0
+    state: enabled
+- name: tx_buffer
+  id: variable
+  parameters:
+    comment: PlutoSDR Sink buffer = Burst Padder buffer
+    value: '32768'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [648, 144.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_1
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'True'
+    comment: ''
+    endianness: gr.GR_MSB_FIRST
+    k: '1'
+    l: '8'
+    len_tag_key: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [232, 2008.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_tagged_stream_0_0_0_0
+  id: blocks_stream_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    packet_len: preamble_size
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [176, 904.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_tagged_stream_0_0_0_0_0
+  id: blocks_stream_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    packet_len: postamble_size
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [168, 1128.0]
+    rotation: 0
+    state: enabled
+- name: blocks_tagged_stream_mux_0
+  id: blocks_tagged_stream_mux
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    lengthtagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    ninputs: '4'
+    tag_preserve_head_pos: '0'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [456, 968.0]
+    rotation: 0
+    state: enabled
+- name: blocks_throttle2_0
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 1416.0]
+    rotation: 0
+    state: disabled
+- name: blocks_vector_source_x_0
+  id: blocks_vector_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Preamble
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    repeat: 'True'
+    tags: '[]'
+    type: byte
+    vector: '[0xc0, 0xaf]'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 896.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_source_x_0_0
+  id: blocks_vector_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Postamble
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    repeat: 'True'
+    tags: '[]'
+    type: byte
+    vector: '[0xc0, 0xaf]'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 1120.0]
+    rotation: 0
+    state: enabled
+- name: channels_channel_model_0
+  id: channels_channel_model
+  parameters:
+    affinity: ''
+    alias: ''
+    block_tags: 'False'
+    comment: ''
+    epsilon: '1.0001'
+    freq_offset: '0.01'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_voltage: '0.1'
+    seed: '0'
+    taps: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [672, 1384.0]
+    rotation: 0
+    state: disabled
+- name: digital_constellation_decoder_cb_1
+  id: digital_constellation_decoder_cb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: constel
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [208, 1920.0]
+    rotation: 0
+    state: enabled
+- name: digital_constellation_modulator_0
+  id: digital_constellation_modulator
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: constel
+    differential: 'True'
+    excess_bw: '0.35'
+    log: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_symbol: sps
+    truncate: 'False'
+    verbose: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [208, 1232.0]
+    rotation: 0
+    state: enabled
+- name: digital_correlate_access_code_xx_ts_0
+  id: digital_correlate_access_code_xx_ts
+  parameters:
+    access_code: digital.packet_utils.default_access_code
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tagname: packet_len
+    threshold: '0'
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [624, 1904.0]
+    rotation: 0
+    state: enabled
+- name: digital_costas_loop_cc_0
+  id: digital_costas_loop_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    order: len(constel.points())
+    use_snr: 'False'
+    w: 2*3.14/100
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 1616.0]
+    rotation: 0
+    state: enabled
+- name: digital_diff_decoder_bb_0
+  id: digital_diff_decoder_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    coding: digital.DIFF_DIFFERENTIAL
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    modulus: len(constel.points())
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [432, 1912.0]
+    rotation: 0
+    state: enabled
+- name: digital_protocol_formatter_bb_0
+  id: digital_protocol_formatter_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    format: hdr
+    len_tag_key: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1304, 1128.0]
+    rotation: 180
+    state: enabled
+- name: digital_symbol_sync_xx_0
+  id: digital_symbol_sync_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: constel.base()
+    damping: '1.0'
+    loop_bw: '0.045'
+    max_dev: '1.5'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nfilters: '32'
+    osps: '1'
+    pfb_mf_taps: '[]'
+    resamp_type: digital.IR_MMSE_8TAP
+    sps: sps
+    ted_gain: '0.1'
+    ted_type: digital.TED_SIGNAL_TIMES_SLOPE_ML
+    type: cc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [512, 1628.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_10
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nFile MAC - file send/receive with Selective Repeat   (GNU\
+      \ Radio Embedded Python Block)\n\nPorts\n-----\n  in  msg 'frames'  <- Deframer\
+      \ 'frames'      (FILE_START, FILE_CHUNK and file ACK frames)\n  in  msg 'status'\
+      \  <- TX Scheduler 'status'  ({\"event\": \"sent\", ...} for our frames)\n \
+      \ in  msg 'send'    <- Peer Manager 'file'    dict {\"dst\": id, \"path\": \"\
+      /file\"}  (send a file)\n                                                 or\
+      \ {\"cmd\": \"reset\", \"peer\": id}   (peer restarted:\n                  \
+      \                               abort the transfer to it, forget queued files)\n\
+      \  out msg 'req'     -> Frame Builder 'req'    (FILE_START / FILE_CHUNK / ACK;\
+      \ report=1, arq=0)\n  out msg 'result'  -> Peer Manager 'result'  {\"kind\"\
+      : \"file\", \"event\": \"delivered\"|\"failed\"|\n                         \
+      \                      \"rejected\", \"peer\", \"name\", \"reason\", \"silent\"\
+      }\n                                               silent=True: the peer stopped\
+      \ answering\n  out msg 'log'     -> Peer Manager 'log'     text line (used when\
+      \ console=False)\n  out msg 'rx_file' -> Dashboard 'rx_file'    JSON PDU per\
+      \ received file: {\"src\",\"name\",\"size\",\"secs\",\"path\"}\n  out msg 'info'\
+      \    -> Dashboard 'info'       JSON PDU once a second: {\"transfers\": [{\"\
+      dir\": \"send\"|\"recv\",\n                                                \
+      \ \"peer\", \"name\", \"done\", \"total\", \"chunk\"}]}\n\nSending: type  `<receiver\
+      \ id> <path>`  in the console (images, audio clips, any file).\n  Protocol,\
+      \ windowing, chunk-size adaptation and splitting: see filearq.py. Files are\n\
+      \  low priority: the TX Scheduler gives them the large contention window, so\
+      \ text slips in.\nWith the Peer Manager (Stage 5) run this block with console=False;\
+      \ the manager hands over\nONE file per peer at a time and learns the outcome\
+      \ from 'result'.\nRestarted peers: FileRx discards a half-received file of a\
+      \ sender whose BOOT changed\n(decided inside this block from the frame's BOOT);\
+      \ the manager's \"reset\" aborts our own\ntransfer towards that peer.\nReceiving:\
+      \ files are reassembled by byte offset and saved as\n  <out_dir>/from<sender\
+      \ id>_<original name>   (a time stamp is added if the name exists).\n\nParameters\n\
+      \  own_id         this node\n  max_frame      must equal the Frame Builder (sets\
+      \ the largest chunk)\n  out_dir        folder for received files\n  window \
+      \        selective-repeat window (SEQs), 1..8\n  min_chunk      smallest chunk\
+      \ in bytes (23 = a minimum-size frame)\n  retx_timeout   s, chunk timer after\
+      \ it was on the air: must exceed ack_delay + round trip\n  ack_every      receiver\
+      \ ACKs every N frames ...\n  ack_delay      ... or this many seconds after the\
+      \ first unacknowledged one\n  max_image_px   >0: shrink JPEG/PNG so the longer\
+      \ side is at most this (needs Pillow)\n  max_file_bytes largest file accepted/sent\n\
+      \  console, verbose\n\"\"\"\n\nimport os\nimport sys\n\nimport io\nimport secrets\n\
+      import threading\nimport time\n\nimport pmt\nfrom gnuradio import gr\n\n\ndef\
+      \ _load_project(project_dir):\n    \"\"\"Put the project folder on sys.path\
+      \ and import the project modules.\n\n    Called from __init__, not at the top\
+      \ of the file: GRC reads this code before any\n    parameter exists, so a top-level\
+      \ import of a project module fails with\n    \"Can't interpret source code:\
+      \ No module named ...\" when the folder isn't on the path.\n    An empty project_dir\
+      \ falls back to $SDR_PROJECT, then ~/sdr_project.\n    \"\"\"\n    global PROJECT_DIR,\
+      \ console_util, FA, P, make_json, make_pdu, parse_pdu\n    PROJECT_DIR = os.path.abspath(os.path.expanduser(\n\
+      \        str(project_dir) or os.environ.get(\"SDR_PROJECT\", \"~/sdr_project\"\
+      )))\n    for _p in (os.getcwd(), PROJECT_DIR):\n        if _p not in sys.path:\n\
+      \            sys.path.insert(0, _p)\n    try:\n        import console_util\n\
+      \        import filearq as FA\n        import frame as P\n        from pdu_util\
+      \ import make_json, make_pdu, parse_pdu\n    except ImportError as e:\n    \
+      \    if str(project_dir):\n            raise ImportError(\"%s  (is project_dir\
+      \ = %r the folder with the project .py files?)\"\n                         \
+      \     % (e, PROJECT_DIR)) from e\n        return False        # no folder given\
+      \ and none found: see the note in __init__\n    return True\n\n\ndef _maybe_shrink(data,\
+      \ name, max_px, log):\n    \"\"\"Downscale a JPEG/PNG so its longer side is\
+      \ <= max_px. Returns the new bytes.\"\"\"\n    if max_px <= 0:\n        return\
+      \ data\n    ext = FA.detect_ext(data)\n    if ext not in (\".jpg\", \".png\"\
+      ):\n        return data\n    try:\n        from PIL import Image\n    except\
+      \ ImportError:\n        log(\"max_image_px set but Pillow is not installed -\
+      \ sending the original\")\n        return data\n    try:\n        img = Image.open(io.BytesIO(data))\n\
+      \        if max(img.size) <= max_px:\n            return data\n        img.thumbnail((max_px,\
+      \ max_px))\n        buf = io.BytesIO()\n        if ext == \".jpg\":\n      \
+      \      img.convert(\"RGB\").save(buf, \"JPEG\", quality=85)\n        else:\n\
+      \            img.save(buf, \"PNG\", optimize=True)\n        log(f\"image shrunk:\
+      \ {len(data)} -> {len(buf.getvalue())} bytes\")\n        return buf.getvalue()\n\
+      \    except Exception as exc:\n        log(f\"could not shrink image ({exc})\
+      \ - sending the original\")\n        return data\n\n\nclass blk(gr.basic_block):\n\
+      \n    def __init__(self, own_id=1, max_frame=256, out_dir=\"~/received_files\"\
+      , window=8,\n                 min_chunk=23, retx_timeout=1.6, ack_every=4, ack_delay=1.0,\n\
+      \                 max_image_px=0, max_file_bytes=5000000, console=True, verbose=True,\
+      \ project_dir=\"\"):\n        if not _load_project(project_dir):\n         \
+      \   # GRC builds the block once with default parameters just to read its ports.\n\
+      \            # Without the project folder, give it the ports only (the block\
+      \ does nothing).\n            gr.basic_block.__init__(self, name='File MAC (selective\
+      \ repeat)', in_sig=None, out_sig=None)\n            for _p in ('frames', 'status',\
+      \ 'send'):\n                self.message_port_register_in(pmt.intern(_p))\n\
+      \            for _p in ('req', 'result', 'log', 'rx_file', 'info'):\n      \
+      \          self.message_port_register_out(pmt.intern(_p))\n            print(\"\
+      [%s] project modules not found: set project_dir\" % 'File MAC (selective repeat)')\n\
+      \            return\n        gr.basic_block.__init__(self, name=\"File MAC (selective\
+      \ repeat)\", in_sig=None, out_sig=None)\n        self.own_id = int(own_id)\n\
+      \        self.verbose = bool(verbose)\n        self.max_image_px = int(max_image_px)\n\
+      \        self.use_console = bool(console)\n        self.cfg = FA.FileCfg(window=max(1,\
+      \ min(8, int(window))), min_chunk=int(min_chunk),\n                        \
+      \      max_chunk=P.max_chunk_bytes(int(max_frame)),\n                      \
+      \        retx_timeout=float(retx_timeout), ack_every=int(ack_every),\n     \
+      \                         ack_delay=float(ack_delay), max_file_bytes=int(max_file_bytes),\n\
+      \                              out_dir=str(out_dir))\n        self.rx = FA.FileRx(self.cfg)\n\
+      \        self.senders = {}                    # peer -> FileSender (one active\
+      \ file per peer)\n        self.queued = {}                     # peer -> list\
+      \ of (path, name, data)\n        self._shown = {}\n        self._last_id = -1\n\
+      \        self._lock = threading.Lock()\n        self._stop_evt = threading.Event()\n\
+      \        self._thread = None\n        self._console = None\n        for p, h\
+      \ in ((\"frames\", self._on_frames), (\"status\", self._on_status), (\"send\"\
+      , self._on_send)):\n            self.message_port_register_in(pmt.intern(p))\n\
+      \            self.set_msg_handler(pmt.intern(p), h)\n        for p in (\"req\"\
+      , \"result\", \"log\", \"rx_file\", \"info\"):\n            self.message_port_register_out(pmt.intern(p))\n\
+      \n    # ------------------------------------------------------------ lifecycle\n\
+      \    def start(self):\n        self._stop_evt.clear()\n        if self.use_console:\n\
+      \            self._console = console_util.Console(\n                f\"FILE\
+      \ console - node {self.own_id:02d}\",\n                \"type:  <receiver id>\
+      \ <path of the file>      e.g.  02 ~/Pictures/photo.jpg\\n\"\n             \
+      \   f\"received files are saved in {self.cfg.out_dir}\",\n                self._console_line,\
+      \ \"FILE MAC\")\n            self._console.start()\n        self._thread = threading.Thread(target=self._loop,\
+      \ daemon=True)\n        self._thread.start()\n        print(f\"[FILE] node {self.own_id:02d}\
+      \ started (window {self.cfg.window}, \"\n              f\"chunk {self.cfg.min_chunk}..{self.cfg.max_chunk}\
+      \ bytes)\")\n        return True\n\n    def stop(self):\n        self._stop_evt.set()\n\
+      \        if self._thread is not None:\n            self._thread.join(timeout=1.0)\n\
+      \        with self._lock:\n            for peer, s in self.senders.items():\n\
+      \                print(f\"[FILE] transfer of '{s.name}' to {peer:02d} interrupted\
+      \ \"\n                      f\"({s.acked_bytes}/{s.size} bytes)\")\n       \
+      \ if self._console is not None:\n            self._console.stop()\n        return\
+      \ True\n\n    def _show(self, text):\n        if self._console is not None:\n\
+      \            self._console.show(text)\n        else:\n            print(f\"\
+      [FILE] {text}\")\n            self.message_port_pub(pmt.intern(\"log\"), pmt.intern(text))\
+      \   # Peer Manager console\n\n    def _result(self, event, peer, **kw):\n  \
+      \      d = {\"kind\": \"file\", \"event\": event, \"peer\": int(peer)}\n   \
+      \     d.update(kw)\n        self.message_port_pub(pmt.intern(\"result\"), pmt.to_pmt(d))\n\
+      \n    # ------------------------------------------------------------ sending\
+      \ a file\n    def _console_line(self, line):\n        parts = line.split(None,\
+      \ 1)\n        if len(parts) < 2 or not parts[0].isdigit():\n            self._show(\"\
+      usage: <receiver id> <path>\")\n            return\n        self.send_file(int(parts[0]),\
+      \ parts[1].strip().strip(\"'\\\"\"))\n\n    def _on_send(self, msg):\n     \
+      \   d = pmt.to_python(msg)\n        if not isinstance(d, dict):\n          \
+      \  return\n        if d.get(\"cmd\") == \"reset\" and \"peer\" in d:\n     \
+      \       self._reset_peer(int(d[\"peer\"]))\n        elif \"dst\" in d and \"\
+      path\" in d:\n            self.send_file(int(d[\"dst\"]), str(d[\"path\"]))\n\
+      \n    def _reset_peer(self, peer):\n        \"\"\"The peer restarted: it lost\
+      \ the transfer state, so abort ours (no result is sent;\n        the Peer Manager\
+      \ re-submits the file).\"\"\"\n        with self._lock:\n            s = self.senders.pop(peer,\
+      \ None)\n            dropped = len(self.queued.pop(peer, []))\n            self._shown.pop(peer,\
+      \ None)\n        if s is not None or dropped:\n            self._show(f\"->\
+      \ {peer:02d}: peer restarted - transfer aborted\"\n                       +\
+      \ (f\" ('{s.name}' at {s.acked_bytes}/{s.size} bytes)\" if s else \"\"))\n\n\
+      \    def send_file(self, peer, path):\n        path = os.path.expanduser(path)\n\
+      \n        def reject(reason):\n            self._show(f\"not sent: {reason}\"\
+      )\n            self._result(\"rejected\", peer, name=os.path.basename(path),\
+      \ reason=reason)\n\n        if not 1 <= peer <= P.MAX_NODE_ID or peer == self.own_id:\n\
+      \            return reject(f\"invalid receiver ID {peer}\")\n        try:\n\
+      \            with open(path, \"rb\") as f:\n                data = f.read(self.cfg.max_file_bytes\
+      \ + 1)\n        except OSError as exc:\n            return reject(f\"cannot\
+      \ read '{path}': {exc}\")\n        data = _maybe_shrink(data, path, self.max_image_px,\
+      \ self._show)\n        if not data:\n            return reject(\"file is empty\"\
+      )\n        if len(data) > self.cfg.max_file_bytes:\n            return reject(f\"\
+      file is larger than {self.cfg.max_file_bytes} bytes\")\n        with self._lock:\n\
+      \            self.queued.setdefault(peer, []).append((os.path.basename(path),\
+      \ data))\n        self._start_next(peer)\n\n    def _start_next(self, peer):\n\
+      \        with self._lock:\n            if peer in self.senders or not self.queued.get(peer):\n\
+      \                return\n            name, data = self.queued[peer].pop(0)\n\
+      \            fid = secrets.randbelow(65536)\n            while fid == self._last_id:\n\
+      \                fid = secrets.randbelow(65536)\n            self._last_id =\
+      \ fid\n            self.senders[peer] = FA.FileSender(peer, fid, name, data,\
+      \ self.cfg)\n            self._shown[peer] = 0\n        self._show(f\"-> {peer:02d}:\
+      \ sending '{name}' ({len(data)} bytes)\")\n\n    # ------------------------------------------------------------\
+      \ frames from the Deframer\n    def _on_frames(self, msg):\n        try:\n \
+      \           meta, data = parse_pdu(msg)\n            typ, src, seq = int(meta[\"\
+      typ\"]), int(meta[\"src\"]), int(meta[\"seq\"])\n            qual = int(meta.get(\"\
+      qual\", 0))\n            boot = int(meta[\"boot\"]) if \"boot\" in meta else\
+      \ None\n        except (KeyError, ValueError) as exc:\n            print(f\"\
+      [FILE] bad frame PDU: {exc}\")\n            return\n        now = time.monotonic()\n\
+      \        try:\n            if typ == P.TYPE_FILE_START:\n                fid,\
+      \ size, name = P.unpack_file_start(data)\n                with self._lock:\n\
+      \                    acts = self.rx.on_start(src, fid, size, name, qual, now,\
+      \ boot)\n                self._do_rx(acts)\n            elif typ == P.TYPE_FILE_CHUNK:\n\
+      \                fid, off, chunk = P.unpack_chunk(data)\n                with\
+      \ self._lock:\n                    acts = self.rx.on_chunk(src, seq, fid, off,\
+      \ chunk, qual, now, boot)\n                self._do_rx(acts)\n            elif\
+      \ typ == P.TYPE_ACK:\n                kind, fid, base, bitmap, peer_qual = P.unpack_ack(data)\n\
+      \                if kind == P.ACK_FILE:\n                    with self._lock:\n\
+      \                        s = self.senders.get(src)\n                       \
+      \ acts = s.on_ack(fid, base, bitmap, peer_qual, now) if s else []\n        \
+      \            self._do_tx(src, acts)\n                    self._progress(src)\n\
+      \        except P.FrameError as exc:\n            print(f\"[FILE] malformed\
+      \ frame from {src:02d}: {exc}\")\n\n    def _on_status(self, msg):\n       \
+      \ d = pmt.to_python(msg)\n        if not isinstance(d, dict) or d.get(\"event\"\
+      ) != \"sent\":\n            return\n        typ = int(d.get(\"typ\", 0))\n \
+      \       if typ not in (P.TYPE_FILE_START, P.TYPE_FILE_CHUNK):\n            return\n\
+      \        with self._lock:\n            s = self.senders.get(int(d[\"peer\"]))\n\
+      \            if s is not None:\n                s.on_sent(typ, int(d[\"seq\"\
+      ]), float(d[\"tx_end\"]))\n\n    # ------------------------------------------------------------\
+      \ actions\n    def _req(self, typ, dst, seq, data, report):\n        self.message_port_pub(pmt.intern(\"\
+      req\"), make_pdu(\n            {\"typ\": typ, \"dst\": dst, \"seq\": seq, \"\
+      arq\": 0, \"report\": report}, data))\n\n    def _do_rx(self, acts):\n     \
+      \   for a in acts:\n            if a[0] == \"ack\":\n                _, src,\
+      \ fid, base, bitmap, qual = a\n                self._req(P.TYPE_ACK, src, 0,\
+      \ P.pack_ack(P.ACK_FILE, fid, base, bitmap, qual), 0)\n                if self.verbose:\n\
+      \                    print(f\"[FILE] ACK to {src:02d}: base={base} bitmap={bitmap:04x}\
+      \ qual={qual}%\")\n            elif a[0] == \"saved\":\n                _, src,\
+      \ name, path, size, secs = a\n                self._show(f\"from {src:02d}:\
+      \ FILE COMPLETE '{name}' ({size} bytes, \"\n                           f\"{secs:.1f}\
+      \ s) -> {path}\")\n                self.message_port_pub(pmt.intern(\"rx_file\"\
+      ), make_json(\n                    {\"src\": src, \"name\": name, \"size\":\
+      \ size, \"secs\": round(secs, 2), \"path\": path}))\n            elif a[0] ==\
+      \ \"log\":\n                self._show(a[1])\n\n    def _do_tx(self, peer, acts):\n\
+      \        for a in acts:\n            if a[0] == \"start\":\n               \
+      \ _, fid, size, name = a\n                with self._lock:\n               \
+      \     alive = peer in self.senders              # aborted by a reset meanwhile?\n\
+      \                if alive:\n                    self._req(P.TYPE_FILE_START,\
+      \ peer, 0, P.pack_file_start(fid, size, name), 1)\n            elif a[0] ==\
+      \ \"chunk\":\n                _, seq, off, data = a\n                with self._lock:\n\
+      \                    s = self.senders.get(peer)\n                    fid = s.file_id\
+      \ if s else None\n                if fid is not None:\n                    self._req(P.TYPE_FILE_CHUNK,\
+      \ peer, seq, P.pack_chunk(fid, off, data), 1)\n            elif a[0] == \"log\"\
+      :\n                self._show(f\"-> {peer:02d}: {a[1]}\")\n            elif\
+      \ a[0] in (\"done\", \"failed\"):\n                with self._lock:\n      \
+      \              s = self.senders.pop(peer, None)\n                if s is not\
+      \ None:\n                    if a[0] == \"done\":\n                        rate\
+      \ = s.size / a[1] if a[1] > 0 else 0\n                        self._show(f\"\
+      -> {peer:02d}: '{s.name}' DELIVERED ({s.size} bytes, \"\n                  \
+      \                 f\"{a[1]:.1f} s, {rate:.0f} B/s, {s.retransmissions} \"\n\
+      \                                   f\"retransmissions, {s.splits} splits)\"\
+      )\n                        self._result(\"delivered\", peer, name=s.name, reason=\"\
+      \", silent=False)\n                    else:\n                        self._show(f\"\
+      -> {peer:02d}: '{s.name}' FAILED: {a[1]}\")\n                        self._result(\"\
+      failed\", peer, name=s.name, reason=str(a[1]),\n                           \
+      \          silent=\"sequence\" not in str(a[1]))\n                self._start_next(peer)\n\
+      \n    def _progress(self, peer):\n        with self._lock:\n            s =\
+      \ self.senders.get(peer)\n            if s is None or s.size == 0:\n       \
+      \         return\n            pct = 100 * s.acked_bytes // s.size\n        \
+      \    if pct < self._shown.get(peer, 0) + 10 or s.acked_bytes >= s.size:\n  \
+      \              return\n            self._shown[peer] = pct - pct % 10\n    \
+      \        line = f\"-> {peer:02d}: '{s.name}' {self._shown[peer]} % (chunk {s.sizer.cur}\
+      \ B)\"\n        self._show(line)\n\n    # ------------------------------------------------------------\
+      \ worker\n    def _loop(self):\n        last_info = 0.0\n        while not self._stop_evt.is_set():\n\
+      \            now = time.monotonic()\n            info = None\n            with\
+      \ self._lock:\n                rx_acts = self.rx.tick(now)\n               \
+      \ tx = [(p, s.tick(now)) for p, s in list(self.senders.items())]\n         \
+      \       if now - last_info >= 1.0:\n                    last_info = now\n  \
+      \                  info = [{\"dir\": \"send\", \"peer\": p, \"name\": s.name,\
+      \ \"done\": s.acked_bytes,\n                             \"total\": s.size,\
+      \ \"chunk\": s.sizer.cur}\n                            for p, s in self.senders.items()]\n\
+      \                    info += [{\"dir\": \"recv\", \"peer\": p, \"name\": t.name,\
+      \ \"done\": t.cov.total(),\n                              \"total\": t.size,\
+      \ \"chunk\": 0}\n                             for p, t in self.rx.t.items()\
+      \ if not t.saved]\n            if info is not None:\n                self.message_port_pub(pmt.intern(\"\
+      info\"), make_json({\"transfers\": info}))\n            try:\n             \
+      \   self._do_rx(rx_acts)\n                for peer, acts in tx:\n          \
+      \          self._do_tx(peer, acts)\n            except Exception as exc:\n \
+      \               print(f\"[FILE] ERROR in worker: {exc!r}\")\n            time.sleep(0.05)\n"
+    ack_delay: '0.2'
+    ack_every: '8'
+    affinity: ''
+    alias: ''
+    comment: ''
+    console: 'True'
+    max_file_bytes: '5000000'
+    max_frame: '256'
+    max_image_px: '0'
+    maxoutbuf: '0'
+    min_chunk: '23'
+    minoutbuf: '0'
+    out_dir: '''~/received_files'''
+    own_id: own_id
+    project_dir: project_dir
+    retx_timeout: '1.6'
+    verbose: 'True'
+    window: '8'
+  states:
+    _io_cache: ('File MAC (selective repeat)', 'blk', [('own_id', '1'), ('max_frame',
+      '256'), ('out_dir', "'~/received_files'"), ('window', '8'), ('min_chunk', '23'),
+      ('retx_timeout', '1.6'), ('ack_every', '4'), ('ack_delay', '1.0'), ('max_image_px',
+      '0'), ('max_file_bytes', '5000000'), ('console', 'True'), ('verbose', 'True'),
+      ('project_dir', "''")], [('status', 'message', 1), ('send', 'message', 1), ('frames',
+      'message', 1)], [('info', 'message', 1), ('rx_file', 'message', 1), ('log',
+      'message', 1), ('result', 'message', 1), ('req', 'message', 1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 244.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_11
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nPeer Manager   (GNU Radio Embedded Python Block)  -  discovery,\
+      \ offline buffering, the ONE console\n\nPorts\n-----\n  in  msg 'frames'  <-\
+      \ Deframer 'frames'        every valid frame (PDU: meta typ/src/boot/..., DATA)\n\
+      \  in  msg 'result'  <- Text MAC 'result' AND File MAC 'result'   (two connections,\
+      \ one port)\n  in  msg 'log'     <- Text MAC 'log' AND File MAC 'log'      \
+      \    lines shown in the console\n  in  msg 'user'    <- optional (dashboard\
+      \ / tests): dict {\"line\": \"02 hello\"} = a typed command\n  out msg 'req'\
+      \     -> Frame Builder 'req'      HELLO / HELLO_REPLY frames (arq=0)\n  out\
+      \ msg 'text'    -> Text MAC 'tx'            PDU meta {\"dst\"}, data = UTF-8\
+      \ text\n  out msg 'file'    -> File MAC 'send'          dict {\"dst\",\"path\"\
+      } or {\"cmd\":\"reset\",\"peer\"}\n  out msg 'status'  -> Dashboard 'peers'\
+      \        JSON PDU, once a second: peer table (state, last seen,\n          \
+      \                                       buffered / in-flight per peer) + counters\
+      \ (Stage 7)\n\nWhat it does (all logic is in peers.py)\n  * peer table: last_seen\
+      \ is refreshed by ANY valid frame; first frame = online;\n    scheduler/File-sender\
+      \ FAILED = offline; any frame brings a peer back.\n  * on start: broadcast HELLO\
+      \ `hello_count` times with random gaps (no ACK). A HELLO is\n    answered with\
+      \ HELLO_REPLY after a random jitter. Optional beacon: an unsolicited\n    HELLO_REPLY\
+      \ broadcast every beacon_min..beacon_max seconds (0 = off).\n  * user items\
+      \ for peers that are offline / not yet heard are buffered (TTL ttl_text /\n\
+      \    ttl_file seconds) and flushed when the peer shows up; on expiry the console\
+      \ says so.\n    While something is buffered a broadcast HELLO probes every probe_interval\
+      \ seconds.\n  * ONE item per (peer, text|file) lane is in flight, so every 'result'\
+      \ is unambiguous.\n  * new BOOT of a peer: the File MAC sender for it is reset\
+      \ and its file restarts.\n  * ACK frames' QUAL is stored per peer (peer-reported\
+      \ damage %, used by Stage 6/7).\n\nConsole (console=True; opens a terminal):\
+      \ \n    <id> <message>      send text         t <id> <message>\n    f <id> <path>\
+      \       send file         file <id> <path>\n    peers | queue | help\nRun the\
+      \ Text MAC and the File MAC with console=False.\n\nParameters: own_id, max_frame\
+      \ (= Frame Builder), ttl_text, ttl_file (s), max_queue (items per\npeer and\
+      \ lane), hello_count, reply_jitter_max (s), beacon_min / beacon_max (s, 0 =\
+      \ off),\nprobe_interval (s), console, verbose\n\"\"\"\n\nimport os\nimport sys\n\
+      \nimport threading\nimport time\n\nimport pmt\nfrom gnuradio import gr\n\n\n\
+      def _load_project(project_dir):\n    \"\"\"Put the project folder on sys.path\
+      \ and import the project modules.\n\n    Called from __init__, not at the top\
+      \ of the file: GRC reads this code before any\n    parameter exists, so a top-level\
+      \ import of a project module fails with\n    \"Can't interpret source code:\
+      \ No module named ...\" when the folder isn't on the path.\n    An empty project_dir\
+      \ falls back to $SDR_PROJECT, then ~/sdr_project.\n    \"\"\"\n    global PROJECT_DIR,\
+      \ console_util, P, PM, make_json, make_pdu, parse_pdu\n    PROJECT_DIR = os.path.abspath(os.path.expanduser(\n\
+      \        str(project_dir) or os.environ.get(\"SDR_PROJECT\", \"~/sdr_project\"\
+      )))\n    for _p in (os.getcwd(), PROJECT_DIR):\n        if _p not in sys.path:\n\
+      \            sys.path.insert(0, _p)\n    try:\n        import console_util\n\
+      \        import frame as P\n        import peers as PM\n        from pdu_util\
+      \ import make_json, make_pdu, parse_pdu\n    except ImportError as e:\n    \
+      \    if str(project_dir):\n            raise ImportError(\"%s  (is project_dir\
+      \ = %r the folder with the project .py files?)\"\n                         \
+      \     % (e, PROJECT_DIR)) from e\n        return False        # no folder given\
+      \ and none found: see the note in __init__\n    return True\n\n\nclass blk(gr.basic_block):\n\
+      \n    def __init__(self, own_id=1, max_frame=256, ttl_text=300.0, ttl_file=600.0,\
+      \ max_queue=50,\n                 hello_count=3, reply_jitter_max=0.5, beacon_min=0.0,\
+      \ beacon_max=0.0,\n                 probe_interval=5.0, console=True, verbose=True,\
+      \ project_dir=\"\"):\n        if not _load_project(project_dir):\n         \
+      \   # GRC builds the block once with default parameters just to read its ports.\n\
+      \            # Without the project folder, give it the ports only (the block\
+      \ does nothing).\n            gr.basic_block.__init__(self, name='Peer Manager',\
+      \ in_sig=None, out_sig=None)\n            for _p in ('frames', 'result', 'log',\
+      \ 'user'):\n                self.message_port_register_in(pmt.intern(_p))\n\
+      \            for _p in ('req', 'text', 'file', 'status'):\n                self.message_port_register_out(pmt.intern(_p))\n\
+      \            print(\"[%s] project modules not found: set project_dir\" % 'Peer\
+      \ Manager')\n            return\n        gr.basic_block.__init__(self, name=\"\
+      Peer Manager\", in_sig=None, out_sig=None)\n        self.own_id = int(own_id)\n\
+      \        self.verbose = bool(verbose)\n        self.use_console = bool(console)\n\
+      \        bmin = float(beacon_min)\n        self.cfg = PM.PeerCfg(\n        \
+      \    ttl_text=float(ttl_text), ttl_file=float(ttl_file), max_queue=int(max_queue),\n\
+      \            max_text=P.max_text_bytes(int(max_frame)), hello_count=int(hello_count),\n\
+      \            reply_jitter=(0.05, max(0.05, float(reply_jitter_max))),\n    \
+      \        beacon=(bmin, max(bmin, float(beacon_max))), probe_interval=float(probe_interval))\n\
+      \        self.core = PM.Peers(self.own_id, self.cfg)\n        self._lock = threading.Lock()\n\
+      \        self._stop_evt = threading.Event()\n        self._thread = None\n \
+      \       self._console = None\n        self._hello_seq = 0\n\n        for p,\
+      \ h in ((\"frames\", self._on_frames), (\"result\", self._on_result),\n    \
+      \                 (\"log\", self._on_log), (\"user\", self._on_user)):\n   \
+      \         self.message_port_register_in(pmt.intern(p))\n            self.set_msg_handler(pmt.intern(p),\
+      \ h)\n        for p in (\"req\", \"text\", \"file\", \"status\"):\n        \
+      \    self.message_port_register_out(pmt.intern(p))\n\n    # ------------------------------------------------------------\
+      \ lifecycle\n    def start(self):\n        self._stop_evt.clear()\n        with\
+      \ self._lock:\n            self.core.start(time.monotonic())\n        if self.use_console:\n\
+      \            self._console = console_util.Console(\n                f\"PEER\
+      \ console - node {self.own_id:02d}\",\n                \"type:  <id> <message>\
+      \   |   f <id> <path>   |   peers   |   queue   |   help\",\n              \
+      \  self._line, \"PEERS\")\n            self._console.start()\n        self._thread\
+      \ = threading.Thread(target=self._loop, daemon=True)\n        self._thread.start()\n\
+      \        print(f\"[PEERS] node {self.own_id:02d} started (ttl text {self.cfg.ttl_text:.0f}\
+      \ s, \"\n              f\"file {self.cfg.ttl_file:.0f} s, hello x{self.cfg.hello_count},\
+      \ \"\n              f\"beacon {'off' if self.cfg.beacon[0] <= 0 else self.cfg.beacon})\"\
+      )\n        return True\n\n    def stop(self):\n        self._stop_evt.set()\n\
+      \        if self._thread is not None:\n            self._thread.join(timeout=1.0)\n\
+      \        with self._lock:\n            n = self.core.buffered()\n          \
+      \  k = len(self.core.inflight)\n        if n or k:\n            print(f\"[PEERS]\
+      \ stopping: {n} buffered and {k} in-flight item(s) are lost\")\n        if self._console\
+      \ is not None:\n            self._console.stop()\n        return True\n\n  \
+      \  def _show(self, text):\n        if self._console is not None:\n         \
+      \   self._console.show(text)\n        else:\n            print(f\"[PEERS] {text}\"\
+      )\n\n    # ------------------------------------------------------------ user\
+      \ input\n    def _on_user(self, msg):\n        d = pmt.to_python(msg)\n    \
+      \    if isinstance(d, dict) and \"line\" in d:\n            self._line(str(d[\"\
+      line\"]))\n\n    def _line(self, line):\n        c = PM.parse_command(line)\n\
+      \        if c is None:\n            return\n        now = time.monotonic()\n\
+      \        if c[0] == \"error\":\n            self._show(c[1])\n        elif c[0]\
+      \ == \"help\":\n            for ln in PM.HELP.splitlines():\n              \
+      \  self._show(ln)\n        elif c[0] in (\"peers\", \"queue\"):\n          \
+      \  with self._lock:\n                lines = self.core.peer_lines(now) if c[0]\
+      \ == \"peers\" else self.core.queue_lines(now)\n            for ln in lines:\n\
+      \                self._show(ln)\n        else:\n            with self._lock:\n\
+      \                acts = self.core.submit(c[0], c[1], c[2], now)\n          \
+      \  self._run(acts)\n\n    # ------------------------------------------------------------\
+      \ inputs from the chain\n    def _on_frames(self, msg):\n        try:\n    \
+      \        meta, data = parse_pdu(msg)\n            typ, src, boot = int(meta[\"\
+      typ\"]), int(meta[\"src\"]), int(meta[\"boot\"])\n        except (KeyError,\
+      \ ValueError) as exc:\n            print(f\"[PEERS] bad frame PDU: {exc}\")\n\
+      \            return\n        qual = None\n        if typ == P.TYPE_ACK:\n  \
+      \          try:\n                qual = P.unpack_ack(data)[4]\n            except\
+      \ P.FrameError:\n                pass\n        with self._lock:\n          \
+      \  acts = self.core.on_frame(src, boot, typ, time.monotonic(), qual)\n     \
+      \   self._run(acts)\n\n    def _on_result(self, msg):\n        d = pmt.to_python(msg)\n\
+      \        if not isinstance(d, dict):\n            return\n        try:\n   \
+      \         kind, peer, event = str(d[\"kind\"]), int(d[\"peer\"]), str(d[\"event\"\
+      ])\n        except (KeyError, ValueError):\n            print(f\"[PEERS] bad\
+      \ result message: {d}\")\n            return\n        with self._lock:\n   \
+      \         acts = self.core.on_result(kind, peer, event, time.monotonic(),\n\
+      \                                       silent=bool(d.get(\"silent\", True)),\n\
+      \                                       reason=str(d.get(\"reason\", \"\")))\n\
+      \        self._run(acts)\n\n    def _on_log(self, msg):\n        text = pmt.to_python(msg)\n\
+      \        if isinstance(text, str) and text:\n            self._show(text)\n\n\
+      \    # ------------------------------------------------------------ worker\n\
+      \    def _loop(self):\n        last_status = 0.0\n        while not self._stop_evt.is_set():\n\
+      \            now = time.monotonic()\n            with self._lock:\n        \
+      \        acts = self.core.tick(now)\n                snap = self.core.snapshot(now)\
+      \ if now - last_status >= 1.0 else None\n            if snap is not None:\n\
+      \                last_status = now\n                self.message_port_pub(pmt.intern(\"\
+      status\"), make_json(snap))\n            try:\n                self._run(acts)\n\
+      \            except Exception as exc:                      # never kill the\
+      \ worker\n                print(f\"[PEERS] ERROR in worker: {exc!r}\")\n   \
+      \         time.sleep(0.05)\n\n    # ------------------------------------------------------------\
+      \ actions\n    def _run(self, acts):\n        for a in acts:\n            k\
+      \ = a[0]\n            if k == \"say\":\n                self._show(a[1])\n \
+      \           elif k == \"text\":\n                self.message_port_pub(pmt.intern(\"\
+      text\"),\n                                      make_pdu({\"dst\": a[1]}, a[2].encode(\"\
+      utf-8\")))\n            elif k == \"file\":\n                self.message_port_pub(pmt.intern(\"\
+      file\"),\n                                      pmt.to_pmt({\"dst\": a[1], \"\
+      path\": a[2]}))\n            elif k == \"reset\":\n                self.message_port_pub(pmt.intern(\"\
+      file\"),\n                                      pmt.to_pmt({\"cmd\": \"reset\"\
+      , \"peer\": a[1]}))\n            elif k == \"hello\":\n                self._hello_seq\
+      \ = (self._hello_seq + 1) & 0xFFFF\n                self.message_port_pub(pmt.intern(\"\
+      req\"), make_pdu(\n                    {\"typ\": a[2], \"dst\": a[1], \"seq\"\
+      : self._hello_seq, \"arq\": 0},\n                    P.pack_hello(1, 0)))\n\
+      \                if self.verbose:\n                    print(f\"[PEERS] {P.TYPE_NAMES[a[2]]}\
+      \ -> \"\n                          f\"{'all' if a[1] == P.BROADCAST else format(a[1],\
+      \ '02d')}\")\n            elif k == \"event\" and self.verbose:\n          \
+      \      print(f\"[PEERS] event {a[1:]}\")\n"
+    affinity: ''
+    alias: ''
+    beacon_max: '15.0'
+    beacon_min: '10.0'
+    comment: ''
+    console: 'True'
+    hello_count: '3'
+    max_frame: '256'
+    max_queue: '50'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    own_id: own_id
+    probe_interval: '5.0'
+    project_dir: project_dir
+    reply_jitter_max: '0.5'
+    ttl_file: '600.0'
+    ttl_text: '300.0'
+    verbose: 'True'
+  states:
+    _io_cache: ('Peer Manager', 'blk', [('own_id', '1'), ('max_frame', '256'), ('ttl_text',
+      '300.0'), ('ttl_file', '600.0'), ('max_queue', '50'), ('hello_count', '3'),
+      ('reply_jitter_max', '0.5'), ('beacon_min', '0.0'), ('beacon_max', '0.0'), ('probe_interval',
+      '5.0'), ('console', 'True'), ('verbose', 'True'), ('project_dir', "''")], [('log',
+      'message', 1), ('result', 'message', 1), ('frames', 'message', 1), ('user',
+      'message', 1)], [('status', 'message', 1), ('file', 'message', 1), ('text',
+      'message', 1), ('req', 'message', 1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [896, 652.0]
+    rotation: 180
+    state: enabled
+- name: epy_block_12
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nLink Adapter - adaptive FEC controller   (GNU Radio Embedded\
+      \ Python Block)\n\nPorts\n-----\n  in  msg 'frames'  <- Deframer 'frames'  \
+      \    every valid frame (meta typ/src/qual, DATA)\n  in  msg 'sched'   <- TX\
+      \ Scheduler 'status'  {\"event\": \"sent\", peer, typ, seq, ...} (Text MAC and\n\
+      \                                              File MAC ask for these reports)\n\
+      \  out msg 'fec'     -> TX Scheduler 'fec'     {\"peer\": id, \"on\": bool}\
+      \   (peer 0 = default)\n  out msg 'status'  -> (Stage 7 dashboard)    {\"peer\"\
+      , \"fec\", \"damage\", \"samples\", \"mode\"}\n\nDecides per peer whether the\
+      \ TX Scheduler should protect frames with rate-1/2 FEC\n(all logic in adaptive.py):\n\
+      \  * every valid frame from a peer is one quality sample: an ACK frame carries\
+      \ the peer's\n    view of OUR frames (QUAL), any other frame carries OUR view\
+      \ of THEIR frames (the\n    Deframer's `qual` = % of damaged frames among the\
+      \ last 20; a frame the FEC decoder had\n    to correct counts as damaged)\n\
+      \  * mean of the last `window` samples >= on_pct  -> FEC ON  (needs >= 2 samples)\n\
+      \    mean <= off_pct, >= 4 samples and FEC on for >= min_dwell s -> FEC off\n\
+      \  * ACK timeouts alone are NOT used (collisions cause them too, FEC cannot\
+      \ fix collisions).\n    One exception, for a link so bad that no sample ever\
+      \ arrives: the same frame sent 3 times\n    while nothing at all was heard from\
+      \ the peer for 5 s switches FEC on as a probe; clean\n    samples switch it\
+      \ off again.\nThe receiver needs no coordination: every frame carries MODE.FEC.\n\
+      \nmode: \"auto\"  adaptive (default)\n      \"on\"    FEC always on for every\
+      \ peer (useful to test the FEC path)\n      \"off\"   FEC never used\nThe current\
+      \ decision is re-sent every few seconds, so the scheduler is right even if it\n\
+      started later than this block.\n\nParameters: mode, window, on_pct, off_pct,\
+      \ min_dwell, verbose\n\"\"\"\n\nimport os\nimport sys\n\nimport threading\n\
+      import time\n\nimport pmt\nfrom gnuradio import gr\n\n\ndef _load_project(project_dir):\n\
+      \    \"\"\"Put the project folder on sys.path and import the project modules.\n\
+      \n    Called from __init__, not at the top of the file: GRC reads this code\
+      \ before any\n    parameter exists, so a top-level import of a project module\
+      \ fails with\n    \"Can't interpret source code: No module named ...\" when\
+      \ the folder isn't on the path.\n    An empty project_dir falls back to $SDR_PROJECT,\
+      \ then ~/sdr_project.\n    \"\"\"\n    global PROJECT_DIR, adaptive, parse_pdu\n\
+      \    PROJECT_DIR = os.path.abspath(os.path.expanduser(\n        str(project_dir)\
+      \ or os.environ.get(\"SDR_PROJECT\", \"~/sdr_project\")))\n    for _p in (os.getcwd(),\
+      \ PROJECT_DIR):\n        if _p not in sys.path:\n            sys.path.insert(0,\
+      \ _p)\n    try:\n        import adaptive\n        from pdu_util import parse_pdu\n\
+      \    except ImportError as e:\n        if str(project_dir):\n            raise\
+      \ ImportError(\"%s  (is project_dir = %r the folder with the project .py files?)\"\
+      \n                              % (e, PROJECT_DIR)) from e\n        return False\
+      \        # no folder given and none found: see the note in __init__\n    return\
+      \ True\n\n\nclass blk(gr.basic_block):\n\n    def __init__(self, mode=\"auto\"\
+      , window=8, on_pct=30.0, off_pct=10.0, min_dwell=10.0,\n                 verbose=True,\
+      \ project_dir=\"\"):\n        if not _load_project(project_dir):\n         \
+      \   # GRC builds the block once with default parameters just to read its ports.\n\
+      \            # Without the project folder, give it the ports only (the block\
+      \ does nothing).\n            gr.basic_block.__init__(self, name='Link Adapter\
+      \ (adaptive FEC)', in_sig=None, out_sig=None)\n            for _p in ('frames',\
+      \ 'sched'):\n                self.message_port_register_in(pmt.intern(_p))\n\
+      \            for _p in ('fec', 'status'):\n                self.message_port_register_out(pmt.intern(_p))\n\
+      \            print(\"[%s] project modules not found: set project_dir\" % 'Link\
+      \ Adapter (adaptive FEC)')\n            return\n        gr.basic_block.__init__(self,\
+      \ name=\"Link Adapter (adaptive FEC)\", in_sig=None, out_sig=None)\n       \
+      \ self.mode = str(mode).lower()\n        if self.mode not in (\"auto\", \"on\"\
+      , \"off\"):\n            raise ValueError(\"mode must be 'auto', 'on' or 'off'\"\
+      )\n        self.verbose = bool(verbose)\n        self.ctl = adaptive.FecController(adaptive.AdaptCfg(\n\
+      \            window=int(window), on_pct=float(on_pct), off_pct=float(off_pct),\n\
+      \            min_dwell=float(min_dwell)))\n        self._lock = threading.Lock()\n\
+      \        self._stop_evt = threading.Event()\n        self._thread = None\n \
+      \       self.message_port_register_in(pmt.intern(\"frames\"))\n        self.set_msg_handler(pmt.intern(\"\
+      frames\"), self._on_frames)\n        self.message_port_register_in(pmt.intern(\"\
+      sched\"))\n        self.set_msg_handler(pmt.intern(\"sched\"), self._on_sched)\n\
+      \        self.message_port_register_out(pmt.intern(\"fec\"))\n        self.message_port_register_out(pmt.intern(\"\
+      status\"))\n\n    def start(self):\n        self._stop_evt.clear()\n       \
+      \ self._thread = threading.Thread(target=self._loop, daemon=True)\n        self._thread.start()\n\
+      \        print(f\"[LINK] adaptive FEC started, mode '{self.mode}' \"\n     \
+      \         f\"(on >= {self.ctl.cfg.on_pct:.0f}%, off <= {self.ctl.cfg.off_pct:.0f}%,\
+      \ \"\n              f\"window {self.ctl.cfg.window})\")\n        return True\n\
+      \n    def stop(self):\n        self._stop_evt.set()\n        if self._thread\
+      \ is not None:\n            self._thread.join(timeout=1.0)\n        return True\n\
+      \n    # ------------------------------------------------------------ frames\n\
+      \    def _on_frames(self, msg):\n        if self.mode != \"auto\":\n       \
+      \     return\n        try:\n            meta, data = parse_pdu(msg)\n      \
+      \      typ, src, qual = int(meta[\"typ\"]), int(meta[\"src\"]), int(meta.get(\"\
+      qual\", 0))\n        except (KeyError, ValueError) as exc:\n            print(f\"\
+      [LINK] bad frame PDU: {exc}\")\n            return\n        with self._lock:\n\
+      \            changes = self.ctl.feed_frame(src, typ, data, qual, time.monotonic())\n\
+      \        for peer, on in changes:\n            self._publish(peer, on)\n   \
+      \         with self._lock:\n                rep = self.ctl.report(peer)\n  \
+      \          if self.verbose:\n                dmg = rep[\"damage\"]\n       \
+      \         print(f\"[LINK] peer {peer:02d}: FEC {'ON' if on else 'off'} \"\n\
+      \                      f\"(recent damage {'%.0f%%' % dmg if dmg is not None\
+      \ else 'n/a'})\")\n            self._status(peer)\n\n    def _on_sched(self,\
+      \ msg):\n        if self.mode != \"auto\":\n            return\n        d =\
+      \ pmt.to_python(msg)\n        if not isinstance(d, dict) or d.get(\"event\"\
+      ) != \"sent\":\n            return\n        try:\n            peer, key = int(d[\"\
+      peer\"]), (int(d[\"typ\"]), int(d[\"seq\"]))\n        except (KeyError, ValueError):\n\
+      \            return\n        if peer == 255 or peer == 0:\n            return\n\
+      \        with self._lock:\n            changes = self.ctl.on_sent(peer, key,\
+      \ time.monotonic())\n        for pr, on in changes:\n            self._publish(pr,\
+      \ on)\n            if self.verbose:\n                print(f\"[LINK] peer {pr:02d}:\
+      \ FEC ON (frame sent {self.ctl.cfg.timeout_tries} \"\n                     \
+      \ f\"times, nothing heard back - probing)\")\n            self._status(pr)\n\
+      \n    def _publish(self, peer, on):\n        self.message_port_pub(pmt.intern(\"\
+      fec\"), pmt.to_pmt({\"peer\": int(peer), \"on\": bool(on)}))\n\n    def _status(self,\
+      \ peer):\n        with self._lock:\n            rep = self.ctl.report(peer)\n\
+      \        rep[\"mode\"] = self.mode\n        if rep[\"damage\"] is None:\n  \
+      \          rep[\"damage\"] = -1.0\n        self.message_port_pub(pmt.intern(\"\
+      status\"), pmt.to_pmt(rep))\n\n    # ------------------------------------------------------------\
+      \ periodic refresh\n    def _loop(self):\n        n = 0\n        while not self._stop_evt.is_set():\n\
+      \            try:\n                if self.mode in (\"on\", \"off\"):\n    \
+      \                self._publish(0, self.mode == \"on\")\n                   \
+      \ time.sleep(1.0)\n                else:\n                    if n % 5 == 0:\
+      \                                     # every ~5 s\n                       \
+      \ with self._lock:\n                            peers = list(self.ctl.peers)\n\
+      \                        for peer in peers:\n                            self._publish(peer,\
+      \ self.ctl.state(peer))\n                            self._status(peer)\n  \
+      \                  n += 1\n                    time.sleep(1.0)\n           \
+      \ except Exception as exc:\n                print(f\"[LINK] ERROR in worker:\
+      \ {exc!r}\")\n                time.sleep(1.0)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    min_dwell: '10.0'
+    minoutbuf: '0'
+    mode: '''auto'''
+    off_pct: '10.0'
+    on_pct: '30.0'
+    project_dir: project_dir
+    verbose: 'True'
+    window: '8'
+  states:
+    _io_cache: ('Link Adapter (adaptive FEC)', 'blk', [('mode', "'auto'"), ('window',
+      '8'), ('on_pct', '30.0'), ('off_pct', '10.0'), ('min_dwell', '10.0'), ('verbose',
+      'True'), ('project_dir', "''")], [('sched', 'message', 1), ('frames', 'message',
+      1)], [('status', 'message', 1), ('fec', 'message', 1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1080, 332.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_13
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nDashboard   (GNU Radio Embedded Python Block)  -  chat-style\
+      \ view of the whole node\n\nBrowser page (http://127.0.0.1:<web_port>/) that\
+      \ looks like a messaging app:\n  left   peer list: name (or \"Node 05\"), online\
+      \ / offline / not heard yet, last message, unread\n  right  one conversation\
+      \ per peer: received messages left, sent messages right with ticks\n       \
+      \  (clock = waiting in the buffer, one tick = sent, two blue ticks = delivered,\n\
+      \         red cross = failed + reason + a Retry button), files as bubbles (progress\
+      \ bar while sending /\n         receiving, a picture preview, Open and Save\
+      \ buttons), timestamps; a text box, and a\n         paperclip that opens the\
+      \ file browser (or drop files on the chat) to send files.\n         Picked files\
+      \ are copied to <project_dir>/dashboard_outbox/ and sent from there.\n  bottom\
+      \ collapsible \"Link stats\" panel: peer table (FEC, damage, peer-reported damage),\n\
+      \         transfers, TX scheduler, receiver, channel, event log\nThe terminal\
+      \ view (terminal=True) shows the same data as text.\nEvery input is optional:\
+      \ connect what you have, the rest shows \"no data\".\n\nPorts\n  in  'rx_text'\
+      \ <- Text MAC 'rx_text'        PDU meta {\"src\",\"seq\"}, data = text\n  in\
+      \  'rx_file' <- File MAC 'rx_file'        JSON PDU {\"src\",\"name\",\"size\"\
+      ,\"secs\",\"path\"}\n  in  'sent'    <- Peer Manager 'text' AND Peer Manager\
+      \ 'file'   (taps: what is handed to the\n                                  \
+      \           MACs - gives the sent bubbles their text and ticks)\n  in  'info'\
+      \    <- File MAC 'info'           JSON PDU {\"transfers\": [...]}\n  in  'peers'\
+      \   <- Peer Manager 'status'     JSON PDU {\"peers\": [...], \"buffered\", \"\
+      inflight\", \"stats\"}\n  in  'link'    <- Link Adapter 'status'     dict {\"\
+      peer\",\"fec\",\"damage\",\"samples\",\"mode\"}\n  in  'sched'   <- TX Scheduler\
+      \ 'stats'      JSON PDU (queue depths and counters)\n  in  'rx'      <- Deframer\
+      \ 'stats'          JSON PDU {\"counts\": {...}, \"qual\": %}\n  in  'cs'   \
+      \   <- Channel Sensor 'cs'       dict {\"busy\",\"db\",\"masked\"}\n  in  'result'\
+      \  <- Text MAC 'result' AND File MAC 'result'   (delivered / failed / rejected)\n\
+      \  in  'log'     <- Text MAC 'log' AND File MAC 'log'          text lines\n\
+      \  out 'cmd'     -> Peer Manager 'user'       dict {\"line\": \"5 hello\"} /\
+      \ {\"line\": \"f 5 /path\"}\n                                             (what\
+      \ is typed in the browser; leave it\n                                      \
+      \       unconnected and set allow_send=False to disable)\n\nParameters\n  own_id\
+      \       this node\n  terminal     True = open a terminal window that redraws\
+      \ every `refresh` seconds\n  web_port     browser dashboard at http://<web_host>:<web_port>/\
+      \  (0 = off)\n  web_host     127.0.0.1 = this computer only (default). The page\
+      \ has NO password: only change it\n               on a network you trust.\n\
+      \  (names)      display names are set in the page (pencil buttons) and kept\
+      \ in names.json in the\n               project folder - no parameter needed.\
+      \ Over the air only the node ID is used.\n  allow_send   True = the page can\
+      \ send texts / files (through 'cmd' -> Peer Manager 'user')\n  max_frame   \
+      \ same value as the Frame Builder / Peer Manager (no longer limits text length:\n\
+      \               the Text MAC splits long texts into numbered parts)\n  refresh\
+      \      seconds between terminal redraws\n  max_events   length of the event\
+      \ log\n  verbose\nReceived texts and file names come from other nodes: the page\
+      \ shows them as plain text only.\n\"\"\"\n\nimport os\nimport sys\n\nimport\
+      \ threading\nimport time\n\nimport pmt\nfrom gnuradio import gr\n\n\ndef _load_project(project_dir):\n\
+      \    \"\"\"Put the project folder on sys.path and import the project modules.\n\
+      \n    Called from __init__, not at the top of the file: GRC reads this code\
+      \ before any\n    parameter exists, so a top-level import of a project module\
+      \ fails with\n    \"Can't interpret source code: No module named ...\" when\
+      \ the folder isn't on the path.\n    An empty project_dir falls back to $SDR_PROJECT,\
+      \ then ~/sdr_project.\n    \"\"\"\n    global PROJECT_DIR, console_util, DB,\
+      \ parse_json, parse_pdu, _P\n    PROJECT_DIR = os.path.abspath(os.path.expanduser(\n\
+      \        str(project_dir) or os.environ.get(\"SDR_PROJECT\", \"~/sdr_project\"\
+      )))\n    for _p in (os.getcwd(), PROJECT_DIR):\n        if _p not in sys.path:\n\
+      \            sys.path.insert(0, _p)\n    try:\n        import console_util\n\
+      \        import dashboard as DB\n        from pdu_util import parse_json, parse_pdu\n\
+      \        try:\n            import frame as _P\n        except ImportError: \
+      \                                 # frame.py not found: no length check\n  \
+      \          _P = None\n    except ImportError as e:\n        if str(project_dir):\n\
+      \            raise ImportError(\"%s  (is project_dir = %r the folder with the\
+      \ project .py files?)\"\n                              % (e, PROJECT_DIR)) from\
+      \ e\n        return False        # no folder given and none found: see the note\
+      \ in __init__\n    return True\n\n\n# Display names (node ID -> name), set from\
+      \ the page with the pencil buttons. Only the page shows\n# them: the numeric\
+      \ node ID is still what is sent over the air. Copy the file to the other\n#\
+      \ computers to get the same names there.\nNAMES_FILE = None   # None = <project_dir>/names.json\
+      \ (set in __init__)\n\n\nclass blk(gr.basic_block):\n\n    def __init__(self,\
+      \ own_id=1, terminal=True, web_port=8080, web_host=\"127.0.0.1\",\n        \
+      \         allow_send=True, max_frame=256, refresh=1.0, max_events=200, verbose=False,\
+      \ project_dir=\"\"):\n        if not _load_project(project_dir):\n         \
+      \   # GRC builds the block once with default parameters just to read its ports.\n\
+      \            # Without the project folder, give it the ports only (the block\
+      \ does nothing).\n            gr.basic_block.__init__(self, name='Dashboard',\
+      \ in_sig=None, out_sig=None)\n            for _p in ('rx_text', 'rx_file', 'sent',\
+      \ 'info', 'peers', 'sched', 'rx', 'link', 'cs', 'result', 'log'):\n        \
+      \        self.message_port_register_in(pmt.intern(_p))\n            for _p in\
+      \ ('cmd',):\n                self.message_port_register_out(pmt.intern(_p))\n\
+      \            print(\"[%s] project modules not found: set project_dir\" % 'Dashboard')\n\
+      \            return\n        gr.basic_block.__init__(self, name=\"Dashboard\"\
+      , in_sig=None, out_sig=None)\n        self.own_id = int(own_id)\n        self.use_terminal\
+      \ = bool(terminal)\n        self.web_port = int(web_port)\n        self.web_host\
+      \ = str(web_host)\n        self.allow_send = bool(allow_send)\n        self.refresh\
+      \ = max(0.2, float(refresh))\n        self.verbose = bool(verbose)\n       \
+      \ # texts of any length: the Text MAC splits long ones into numbered parts,\
+      \ so the\n        # page does not limit the length\n        max_text = None\n\
+      \        self.state = DB.DashState(self.own_id, max_events=int(max_events),\
+      \ max_text=max_text,\n                                  names_path=NAMES_FILE\
+      \ or os.path.join(PROJECT_DIR, \"names.json\"))\n        self.state.can_send\
+      \ = self.allow_send\n        self._lock = threading.Lock()\n        self._stop_evt\
+      \ = threading.Event()\n        self._thread = None\n        self._screen = None\n\
+      \        self._web = None\n        self.url = None\n\n        self.message_port_register_out(pmt.intern(\"\
+      cmd\"))\n        # GNU Radio 3.10 finds a Python message handler by its __name__\
+      \ on the block, so every\n        # handler is stored as a uniquely named attribute\
+      \ (_h_<port>) before it is registered.\n        for name, handler in ((\"rx_text\"\
+      , self._rx_text), (\"rx_file\", self._json(\"on_rx_file\")),\n             \
+      \                 (\"sent\", self._sent),\n                              (\"\
+      info\", self._json(\"on_info\")), (\"peers\", self._json(\"on_peers\")),\n \
+      \                             (\"sched\", self._json(\"on_sched\")), (\"rx\"\
+      , self._json(\"on_rx\")),\n                              (\"link\", self._dict(\"\
+      on_link\")), (\"cs\", self._dict(\"on_cs\")),\n                            \
+      \  (\"result\", self._dict(\"on_result\")), (\"log\", self._log)):\n       \
+      \     hname = f\"_h_{name}\"\n\n            def bound(msg, _h=handler):\n  \
+      \              _h(msg)\n            bound.__name__ = bound.__qualname__ = hname\n\
+      \            setattr(self, hname, bound)\n            self.message_port_register_in(pmt.intern(name))\n\
+      \            self.set_msg_handler(pmt.intern(name), getattr(self, hname))\n\n\
+      \    # ------------------------------------------------------------ handlers\n\
+      \    def _guard(self, what, fn):\n        try:\n            with self._lock:\n\
+      \                fn()\n        except Exception as exc:                    #\
+      \ a bad message must never stop the flowgraph\n            print(f\"[DASH] ignored\
+      \ bad '{what}' message: {exc!r}\")\n\n    def _json(self, method):\n       \
+      \ def handler(msg):\n            self._guard(method, lambda: getattr(self.state,\
+      \ method)(parse_json(msg), time.monotonic()))\n        return handler\n\n  \
+      \  def _dict(self, method):\n        def handler(msg):\n            def go():\n\
+      \                d = pmt.to_python(msg)\n                if isinstance(d, dict):\n\
+      \                    getattr(self.state, method)(d, time.monotonic())\n    \
+      \        self._guard(method, go)\n        return handler\n\n    def _rx_text(self,\
+      \ msg):\n        def go():\n            meta, data = parse_pdu(msg)\n      \
+      \      self.state.on_rx_text(int(meta.get(\"src\", 0)), int(meta.get(\"seq\"\
+      , 0)),\n                                  data.decode(\"utf-8\", \"replace\"\
+      ))\n        self._guard(\"rx_text\", go)\n\n    def _sent(self, msg):\n    \
+      \    \"\"\"Tap on Peer Manager 'text' (PDU meta {\"dst\"}, data = text) and\
+      \ 'file'\n        (dict {\"dst\",\"path\"}; {\"cmd\": \"reset\", ...} is ignored).\"\
+      \"\"\n        def go():\n            if pmt.is_pair(msg):\n                meta,\
+      \ data = parse_pdu(msg)\n                self.state.on_sent(\"text\", int(meta[\"\
+      dst\"]), data.decode(\"utf-8\", \"replace\"),\n                            \
+      \       time.monotonic())\n                return\n            d = pmt.to_python(msg)\n\
+      \            if isinstance(d, dict) and \"path\" in d and \"dst\" in d:\n  \
+      \              self.state.on_sent(\"file\", int(d[\"dst\"]), str(d[\"path\"\
+      ]), time.monotonic())\n        self._guard(\"sent\", go)\n\n    def _log(self,\
+      \ msg):\n        def go():\n            text = pmt.to_python(msg)\n        \
+      \    if isinstance(text, str) and text:\n                self.state.on_log(text)\n\
+      \        self._guard(\"log\", go)\n\n    # ------------------------------------------------------------\
+      \ sending from the page\n    def send_from_web(self, kind, peer, payload, retry_of=None):\n\
+      \        \"\"\"Called by the web server thread. -> None or an error text for\
+      \ the page.\n        retry_of: id of the failed bubble whose Retry button was\
+      \ pressed.\"\"\"\n        with self._lock:\n            line, err = self.state.submit(kind,\
+      \ peer, payload, time.monotonic(), retry_of)\n        if err:\n            return\
+      \ err\n        self.message_port_pub(pmt.intern(\"cmd\"), pmt.to_pmt({\"line\"\
+      : line}))\n        if self.verbose:\n            print(f\"[DASH] from the browser:\
+      \ {line}\")\n        return None\n\n    def file_for_web(self, mid):\n     \
+      \   \"\"\"Path of the file of chat bubble `mid` (for the page's Open button)\
+      \ or None.\"\"\"\n        with self._lock:\n            return self.state.file_path(mid)\n\
+      \n    def name_from_web(self, peer, name):\n        with self._lock:\n     \
+      \       return self.state.set_name(peer, name)\n\n    # ------------------------------------------------------------\
+      \ views\n    def snapshot(self):\n        with self._lock:\n            return\
+      \ self.state.snapshot(time.monotonic())\n\n    def start(self):\n        self._stop_evt.clear()\n\
+      \        if self.web_port > 0:\n            try:\n                # long texts\
+      \ are allowed: let the browser POST up to ~4 MB to /send\n                DB.WebDash.MAX_BODY\
+      \ = max(DB.WebDash.MAX_BODY, 4_000_000)\n                self._web = DB.WebDash(self.snapshot,\
+      \ self.web_host, self.web_port,\n                                       on_send=self.send_from_web\
+      \ if self.allow_send else None,\n                                       on_name=self.name_from_web,\
+      \ get_file=self.file_for_web,\n                                       upload_dir=os.path.join(PROJECT_DIR,\
+      \ \"dashboard_outbox\"))\n                port = self._web.start()\n       \
+      \         self.url = f\"http://{self.web_host}:{port}/\"\n                print(f\"\
+      [DASH] chat dashboard: {self.url}\")\n                if self.web_host not in\
+      \ (\"127.0.0.1\", \"localhost\"):\n                    print(\"[DASH] WARNING:\
+      \ the dashboard has no password and is reachable from \"\n                 \
+      \         \"the network\")\n            except OSError as exc:\n           \
+      \     self._web = None\n                print(f\"[DASH] web dashboard not started\
+      \ (port {self.web_port}): {exc}\")\n        if self.use_terminal:\n        \
+      \    self._screen = console_util.Screen(\"DASHBOARD\")\n            self._screen.start()\n\
+      \        self._thread = threading.Thread(target=self._loop, daemon=True)\n \
+      \       self._thread.start()\n        return True\n\n    def stop(self):\n \
+      \       self._stop_evt.set()\n        if self._thread is not None:\n       \
+      \     self._thread.join(timeout=1.0)\n        if self._web is not None:\n  \
+      \          self._web.stop()\n        if self._screen is not None:\n        \
+      \    self._screen.stop()\n        return True\n\n    def _loop(self):\n    \
+      \    while not self._stop_evt.is_set():\n            if self._screen is not\
+      \ None:\n                try:\n                    self._screen.update(DB.render_text(self.snapshot()))\n\
+      \                except Exception as exc:\n                    print(f\"[DASH]\
+      \ ERROR drawing the terminal view: {exc!r}\")\n            self._stop_evt.wait(self.refresh)\n\
+      \n"
+    affinity: ''
+    alias: ''
+    allow_send: 'True'
+    comment: ''
+    max_events: '200'
+    max_frame: '256'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    own_id: own_id
+    project_dir: project_dir
+    refresh: '1.0'
+    terminal: 'True'
+    verbose: 'True'
+    web_host: '"127.0.0.1"'
+    web_port: '8080'
+  states:
+    _io_cache: ('Dashboard', 'blk', [('own_id', '1'), ('terminal', 'True'), ('web_port',
+      '8080'), ('web_host', "'127.0.0.1'"), ('allow_send', 'True'), ('max_frame',
+      '256'), ('refresh', '1.0'), ('max_events', '200'), ('verbose', 'False'), ('project_dir',
+      "''")], [('sched', 'message', 1), ('cs', 'message', 1), ('peers', 'message',
+      1), ('sent', 'message', 1), ('link', 'message', 1), ('rx', 'message', 1), ('info',
+      'message', 1), ('rx_file', 'message', 1), ('log', 'message', 1), ('rx_text',
+      'message', 1), ('result', 'message', 1)], [('cmd', 'message', 1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [32, 496.0]
+    rotation: 180
+    state: enabled
+- name: epy_block_3
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nBurst Padder   (GNU Radio Embedded Python Block)\n\nPorts\n\
+      -----\n  in  stream (complex) <- Constellation Modulator output\n  out stream\
+      \ (complex) -> PlutoSDR Sink\n\nWHY THIS BLOCK EXISTS\n---------------------\n\
+      The PlutoSDR Sink only transmits in whole buffers of `buffer_size` samples.\n\
+      If a packet does not fill its last buffer exactly, the leftover samples wait\n\
+      inside the sink until the NEXT packet fills that buffer - so the end of every\n\
+      packet (its CRC) is delayed until something else is transmitted. With\nvariable-length\
+      \ packets no fixed buffer size can match every packet, and the\nsink's \"Packet\
+      \ Length Tag Key\" option does not help (it requires every packet\nto be exactly\
+      \ one buffer long).\n\nThis block passes each packet through unchanged and then\
+      \ appends zero\nsamples (silence) so that the packet ends exactly on a buffer\
+      \ boundary.\nEvery packet is then pushed to the radio immediately, whatever\
+      \ its length.\nZero samples carry no energy, so other nodes' CSMA still sees\
+      \ an idle channel.\n\nHow it finds packet boundaries: the Tagged Stream Mux\
+      \ puts a 'packet_len'\ntag (length in BYTES) at the start of every packet; GNU\
+      \ Radio carries that\ntag through the modulator to the first sample of the packet.\
+      \ One byte\nbecomes 8 bits * sps samples for BPSK (samples_per_byte = 8 * sps).\n\
+      \nGRC parameters\n--------------\n  buffer_size      : MUST equal the PlutoSDR\
+      \ Sink \"Buffer size\"\n  samples_per_byte : 8 * sps / bits_per_symbol  (BPSK,\
+      \ sps=4 -> 32)\n  len_tag_key      : 'packet_len'\n\"\"\"\n\nimport numpy as\
+      \ np\nimport pmt\nfrom gnuradio import gr\n\n\nclass blk(gr.basic_block):\n\n\
+      \    def __init__(self, buffer_size=4096, samples_per_byte=32, len_tag_key=\"\
+      packet_len\"):\n        gr.basic_block.__init__(self, name=\"Burst Padder\"\
+      ,\n                                in_sig=[np.complex64], out_sig=[np.complex64])\n\
+      \        self.buffer_size = int(buffer_size)\n        self.samples_per_byte\
+      \ = int(samples_per_byte)\n        self.key = pmt.intern(len_tag_key)\n    \
+      \    self._left = 0       # samples of the current packet still to copy\n  \
+      \      self._pad = 0        # zero samples still to emit after it\n        self.set_tag_propagation_policy(gr.TPP_DONT)\n\
+      \n    def forecast(self, noutput_items, ninputs):\n        idle_pad = self._pad\
+      \ > 0 and self._left == 0\n        return [0] * ninputs if idle_pad else [1]\
+      \ * ninputs\n\n    def _next_tag(self, start, end):\n        tags = self.get_tags_in_range(0,\
+      \ start, end, self.key)\n        return min(tags, key=lambda t: t.offset) if\
+      \ tags else None\n\n    def general_work(self, input_items, output_items):\n\
+      \        inp, out = input_items[0], output_items[0]\n        n_in, n_out = len(inp),\
+      \ len(out)\n        produced = consumed = 0\n        base = self.nitems_read(0)\n\
+      \n        while produced < n_out:\n            if self._pad > 0 and self._left\
+      \ == 0:              # silence after a packet\n                k = min(self._pad,\
+      \ n_out - produced)\n                out[produced:produced + k] = 0\n      \
+      \          produced += k\n                self._pad -= k\n                continue\n\
+      \n            if consumed >= n_in:\n                break\n\n            if\
+      \ self._left == 0:\n                tag = self._next_tag(base + consumed, base\
+      \ + n_in)\n                if tag is not None and tag.offset == base + consumed:\n\
+      \                    self._left = int(pmt.to_long(tag.value)) * self.samples_per_byte\n\
+      \                    self._pad = (-self._left) % self.buffer_size\n        \
+      \            if self._left == 0:\n                        continue\n       \
+      \         else:\n                    # untagged samples (should not occur):\
+      \ pass them through\n                    stop = (tag.offset - base) if tag is\
+      \ not None else n_in\n                    k = min(stop - consumed, n_out - produced)\n\
+      \                    out[produced:produced + k] = inp[consumed:consumed + k]\n\
+      \                    produced += k\n                    consumed += k\n    \
+      \                continue\n\n            k = min(self._left, n_in - consumed,\
+      \ n_out - produced)\n            out[produced:produced + k] = inp[consumed:consumed\
+      \ + k]\n            produced += k\n            consumed += k\n            self._left\
+      \ -= k\n            if self._left > 0:\n                break\n\n        self.consume(0,\
+      \ consumed)\n        return produced\n"
+    affinity: ''
+    alias: ''
+    buffer_size: tx_buffer
+    comment: ''
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_byte: 8*sps
+  states:
+    _io_cache: ('Burst Padder', 'blk', [('buffer_size', '4096'), ('samples_per_byte',
+      '32'), ('len_tag_key', "'packet_len'")], [('0', 'complex', 1)], [('0', 'complex',
+      1)], '', ['buffer_size', 'samples_per_byte'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [440, 1240.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_5
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nDeframer - RX pipeline   (GNU Radio Embedded Python Block)\n\
+      \nPorts\n-----\n  in  msg 'pdus'   <- Tagged Stream to PDU 'pdus'   (frame =\
+      \ 7E ... 7E, from the chain)\n  out msg 'stats'  -> Dashboard 'rx'         \
+      \   JSON PDU, at most once a second while frames arrive:\n                 \
+      \                                {\"counts\": {status: n}, \"qual\": %}\n  out\
+      \ msg 'frames' -> RX handlers (Stage 3+)\n        PDU: meta {\"typ\",\"src\"\
+      ,\"dst\",\"seq\",\"boot\",\"ctr\",\"mode\",\"qual\"}, data = DATA\n        (decrypted\
+      \ application bytes). Only frames for this node (or broadcast)\n        that\
+      \ passed every check are published.\n\nPipeline (one log line per dropped/accepted\
+      \ frame when verbose)\n  flags + destuff -> MODE vote -> [FEC decode, Stage\
+      \ 6] -> CRC-32 -> drop own\n  frames -> address filter -> TYPE/ENC consistency\
+      \ -> AES-GCM decrypt\n\nDrop statuses: drop_flags, drop_mode, drop_fec, drop_fec_decode,\
+      \ drop_crc,\ndrop_self, drop_addr, drop_hdr, drop_auth.\n'qual' = percent of\
+      \ damaged frames (flags/MODE/FEC/CRC failures) among the last\n`window` frames\
+      \ heard; used for adaptive FEC. A summary of all counters is\nprinted every\
+      \ `stats_interval` seconds.\n\nFEC (Stage 6): frames with MODE.FEC set are decoded\
+      \ with fec.decode_ex (rate-1/2 K=7\nViterbi) before the CRC check; a frame in\
+      \ which bits had to be corrected still counts as\n\"damaged\" in `qual`, so\
+      \ qual is the raw channel damage with FEC on and off.\n\nParameters: own_id,\
+      \ key_file (same file as the Frame Builder), verbose,\n            stats_interval\
+      \ (s, 0 = off), window (frames), fec (False = drop FEC frames).\n\"\"\"\n\n\
+      import os\nimport sys\n\nimport time\n\nimport pmt\nfrom gnuradio import gr\n\
+      \n\ndef _load_project(project_dir):\n    \"\"\"Put the project folder on sys.path\
+      \ and import the project modules.\n\n    Called from __init__, not at the top\
+      \ of the file: GRC reads this code before any\n    parameter exists, so a top-level\
+      \ import of a project module fails with\n    \"Can't interpret source code:\
+      \ No module named ...\" when the folder isn't on the path.\n    An empty project_dir\
+      \ falls back to $SDR_PROJECT, then ~/sdr_project.\n    \"\"\"\n    global PROJECT_DIR,\
+      \ crypto, fec_mod, P, link, make_json, make_pdu, parse_pdu\n    PROJECT_DIR\
+      \ = os.path.abspath(os.path.expanduser(\n        str(project_dir) or os.environ.get(\"\
+      SDR_PROJECT\", \"~/sdr_project\")))\n    for _p in (os.getcwd(), PROJECT_DIR):\n\
+      \        if _p not in sys.path:\n            sys.path.insert(0, _p)\n    try:\n\
+      \        import crypto\n        import fec as fec_mod\n        import frame\
+      \ as P\n        import link\n        from pdu_util import make_json, make_pdu,\
+      \ parse_pdu\n    except ImportError as e:\n        if str(project_dir):\n  \
+      \          raise ImportError(\"%s  (is project_dir = %r the folder with the\
+      \ project .py files?)\"\n                              % (e, PROJECT_DIR)) from\
+      \ e\n        return False        # no folder given and none found: see the note\
+      \ in __init__\n    return True\n\n\ndef _find(path):\n    path = os.path.expanduser(path)\n\
+      \    if os.path.isabs(path) or os.path.exists(path):\n        return path\n\
+      \    return os.path.join(PROJECT_DIR, path)\n\n\nclass blk(gr.basic_block):\n\
+      \n    def __init__(self, own_id=1, key_file=\"node.key\", verbose=True,\n  \
+      \               stats_interval=10.0, window=20, fec=True, project_dir=\"\"):\n\
+      \        if not _load_project(project_dir):\n            # GRC builds the block\
+      \ once with default parameters just to read its ports.\n            # Without\
+      \ the project folder, give it the ports only (the block does nothing).\n   \
+      \         gr.basic_block.__init__(self, name='Deframer (RX pipeline)', in_sig=None,\
+      \ out_sig=None)\n            for _p in ('pdus',):\n                self.message_port_register_in(pmt.intern(_p))\n\
+      \            for _p in ('frames', 'stats'):\n                self.message_port_register_out(pmt.intern(_p))\n\
+      \            print(\"[%s] project modules not found: set project_dir\" % 'Deframer\
+      \ (RX pipeline)')\n            return\n        gr.basic_block.__init__(self,\
+      \ name=\"Deframer (RX pipeline)\", in_sig=None, out_sig=None)\n        self.own_id\
+      \ = int(own_id)\n        self.key_file = str(key_file)\n        self.verbose\
+      \ = bool(verbose)\n        self.stats_interval = float(stats_interval)\n   \
+      \     self.window = int(window)\n        self.fec = bool(fec)\n        self.pipe\
+      \ = None\n        self._last_stats = time.time()\n        self._last_pub = 0.0\n\
+      \        self.message_port_register_in(pmt.intern(\"pdus\"))\n        self.set_msg_handler(pmt.intern(\"\
+      pdus\"), self._on_pdu)\n        self.message_port_register_out(pmt.intern(\"\
+      frames\"))\n        self.message_port_register_out(pmt.intern(\"stats\"))\n\n\
+      \    def start(self):\n        key = crypto.load_key(_find(self.key_file))\n\
+      \        self.pipe = link.RxPipeline(self.own_id, crypto.FrameCipher(key, self.own_id),\n\
+      \                                    fec_decode=fec_mod.decode_ex if self.fec\
+      \ else None,\n                                    window=self.window)\n    \
+      \    print(f\"[DEFRAME] node {self.own_id:02d} started\")\n        return True\n\
+      \n    def _on_pdu(self, msg):\n        if self.pipe is None:\n            return\n\
+      \        try:\n            _, air = parse_pdu(msg)\n        except ValueError\
+      \ as exc:\n            print(f\"[DEFRAME] bad PDU: {exc}\")\n            return\n\
+      \        r = self.pipe.process(air)\n        if r.status == \"ok\":\n      \
+      \      h = r.header\n            if self.verbose:\n                fixed = f\"\
+      \ fec-corrected={r.fec_errors}bit\" if r.fec_errors else \"\"\n            \
+      \    print(f\"[DEFRAME] ok {P.TYPE_NAMES[h.typ]} {h.src:02d}->{h.dst:02x} \"\
+      \n                      f\"seq={h.seq} len={len(r.data)}B qual={r.qual}%{fixed}\"\
+      )\n            self.message_port_pub(pmt.intern(\"frames\"), make_pdu(\n   \
+      \             {\"typ\": h.typ, \"src\": h.src, \"dst\": h.dst, \"seq\": h.seq,\n\
+      \                 \"boot\": h.boot, \"ctr\": h.ctr, \"mode\": r.mode, \"qual\"\
+      : r.qual}, r.data))\n        elif self.verbose:\n            print(f\"[DEFRAME]\
+      \ {r.status} ({r.detail}) air={len(air)}B qual={r.qual}%\")\n        now = time.time()\n\
+      \        if now - self._last_pub >= 1.0:\n            self._last_pub = now\n\
+      \            self.message_port_pub(pmt.intern(\"stats\"), make_json(\n     \
+      \           {\"counts\": dict(self.pipe.counts), \"qual\": self.pipe.quality()}))\n\
+      \        if self.stats_interval > 0 and now - self._last_stats >= self.stats_interval:\n\
+      \            self._last_stats = now\n            print(\"[DEFRAME] stats \"\
+      \ + \" \".join(f\"{k}={v}\" for k, v in sorted(self.pipe.counts.items())))\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    fec: 'True'
+    key_file: '"node.key"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    own_id: own_id
+    project_dir: project_dir
+    stats_interval: '10'
+    verbose: 'True'
+    window: '20'
+  states:
+    _io_cache: ('Deframer (RX pipeline)', 'blk', [('own_id', '1'), ('key_file', "'node.key'"),
+      ('verbose', 'True'), ('stats_interval', '10.0'), ('window', '20'), ('fec', 'True'),
+      ('project_dir', "''")], [('pdus', 'message', 1)], [('stats', 'message', 1),
+      ('frames', 'message', 1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [968, 1976.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_6
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nFrame Builder - SEAL step   (GNU Radio Embedded Python\
+      \ Block)\n\nPorts\n-----\n  in  msg 'req'    <- any handler / Message Strobe\
+      \ (test)\n        PDU: meta {\"typ\": int, \"dst\": int, \"seq\": int, \"arq\"\
+      : 0|1, \"report\": 0|1 (both optional)},\n        data = application bytes.\
+      \ arq=1 asks the TX Scheduler to retransmit the\n        frame until an ACK\
+      \ arrives (stop-and-wait); report=1 makes it announce\n        {\"event\": \"\
+      sent\"} on its 'status' port when the frame is really on the air.\n        typ:\
+      \ 1 TEXT, 2 FILE_START, 3 FILE_CHUNK, 4 ACK, 5 HELLO, 6 HELLO_REPLY\n  out msg\
+      \ 'sealed' -> TX Scheduler 'sealed' (Stage 3) / Air Wrapper 'sealed' (Stage\
+      \ 2 test)\n        PDU: meta {\"mode\",\"typ\",\"dst\",\"seq\",\"ctr\",\"boot\"\
+      ,\"arq\",\"report\"}, data = INNER\n        (HEADER | BODY | CRC-32). INNER\
+      \ is final: it is stored by the scheduler\n        and re-sent unchanged on\
+      \ retransmission (never sealed twice).\n\nParameters\n----------\n  own_id \
+      \    : this node (1..99)\n  key_file   : 16-byte pre-shared AES-128 key (32\
+      \ hex chars). Relative paths are\n               looked up in the current folder,\
+      \ then in PROJECT_DIR.\n  min_frame  : minimum INNER length in bytes (padding\
+      \ is added up to this)\n  max_frame  : maximum INNER length in bytes\n  verbose\
+      \    : one log line per frame\n\nEncrypts TEXT / FILE_START / FILE_CHUNK with\
+      \ AES-128-GCM (header = AAD).\nACK / HELLO / HELLO_REPLY are CRC-protected but\
+      \ not encrypted.\nThe key is loaded when the flowgraph STARTS, not when GRC\
+      \ loads the block.\n\"\"\"\n\nimport os\nimport sys\n\nimport pmt\nfrom gnuradio\
+      \ import gr\n\n\ndef _load_project(project_dir):\n    \"\"\"Put the project\
+      \ folder on sys.path and import the project modules.\n\n    Called from __init__,\
+      \ not at the top of the file: GRC reads this code before any\n    parameter\
+      \ exists, so a top-level import of a project module fails with\n    \"Can't\
+      \ interpret source code: No module named ...\" when the folder isn't on the\
+      \ path.\n    An empty project_dir falls back to $SDR_PROJECT, then ~/sdr_project.\n\
+      \    \"\"\"\n    global PROJECT_DIR, crypto, P, link, make_pdu, parse_pdu\n\
+      \    PROJECT_DIR = os.path.abspath(os.path.expanduser(\n        str(project_dir)\
+      \ or os.environ.get(\"SDR_PROJECT\", \"~/sdr_project\")))\n    for _p in (os.getcwd(),\
+      \ PROJECT_DIR):\n        if _p not in sys.path:\n            sys.path.insert(0,\
+      \ _p)\n    try:\n        import crypto\n        import frame as P\n        import\
+      \ link\n        from pdu_util import make_pdu, parse_pdu\n    except ImportError\
+      \ as e:\n        if str(project_dir):\n            raise ImportError(\"%s  (is\
+      \ project_dir = %r the folder with the project .py files?)\"\n             \
+      \                 % (e, PROJECT_DIR)) from e\n        return False        #\
+      \ no folder given and none found: see the note in __init__\n    return True\n\
+      \n\ndef _find(path):\n    path = os.path.expanduser(path)\n    if os.path.isabs(path)\
+      \ or os.path.exists(path):\n        return path\n    return os.path.join(PROJECT_DIR,\
+      \ path)\n\n\nclass blk(gr.basic_block):\n\n    def __init__(self, own_id=1,\
+      \ key_file=\"node.key\", min_frame=64, max_frame=256,\n                 verbose=True,\
+      \ project_dir=\"\"):\n        if not _load_project(project_dir):\n         \
+      \   # GRC builds the block once with default parameters just to read its ports.\n\
+      \            # Without the project folder, give it the ports only (the block\
+      \ does nothing).\n            gr.basic_block.__init__(self, name='Frame Builder\
+      \ (seal)', in_sig=None, out_sig=None)\n            for _p in ('req',):\n   \
+      \             self.message_port_register_in(pmt.intern(_p))\n            for\
+      \ _p in ('sealed',):\n                self.message_port_register_out(pmt.intern(_p))\n\
+      \            print(\"[%s] project modules not found: set project_dir\" % 'Frame\
+      \ Builder (seal)')\n            return\n        gr.basic_block.__init__(self,\
+      \ name=\"Frame Builder (seal)\", in_sig=None, out_sig=None)\n        self.own_id\
+      \ = int(own_id)\n        self.key_file = str(key_file)\n        self.min_frame\
+      \ = int(min_frame)\n        self.max_frame = int(max_frame)\n        self.verbose\
+      \ = bool(verbose)\n        self.builder = None\n        self.message_port_register_in(pmt.intern(\"\
+      req\"))\n        self.set_msg_handler(pmt.intern(\"req\"), self._on_req)\n \
+      \       self.message_port_register_out(pmt.intern(\"sealed\"))\n\n    def start(self):\n\
+      \        key = crypto.load_key(_find(self.key_file))\n        cipher = crypto.FrameCipher(key,\
+      \ self.own_id)\n        self.builder = link.TxBuilder(self.own_id, cipher, self.min_frame,\
+      \ self.max_frame)\n        print(f\"[BUILD] node {self.own_id:02d} started,\
+      \ boot id {self.builder.boot:08x}, \"\n              f\"crypto backend {crypto.BACKEND}\"\
+      )\n        return True\n\n    def _on_req(self, msg):\n        if self.builder\
+      \ is None:\n            print(\"[BUILD] request before start - ignored\")\n\
+      \            return\n        try:\n            meta, data = parse_pdu(msg)\n\
+      \            typ, dst, seq = int(meta[\"typ\"]), int(meta[\"dst\"]), int(meta.get(\"\
+      seq\", 0))\n            arq = int(meta.get(\"arq\", 0))\n            report\
+      \ = int(meta.get(\"report\", 0))\n            s = self.builder.build(typ, dst,\
+      \ seq, data)\n        except (KeyError, ValueError, P.FrameError) as exc:\n\
+      \            print(f\"[BUILD] ERROR: {exc}\")\n            return\n        if\
+      \ self.verbose:\n            print(f\"[BUILD] {P.TYPE_NAMES[typ]} {self.own_id:02d}->{dst:02x}\
+      \ seq={s.seq} \"\n                  f\"ctr={s.ctr} data={len(data)}B inner={len(s.inner)}B\
+      \ mode=0x{s.mode:02x}\")\n        self.message_port_pub(pmt.intern(\"sealed\"\
+      ), make_pdu(\n            {\"mode\": s.mode, \"typ\": s.typ, \"dst\": s.dst,\
+      \ \"seq\": s.seq,\n             \"ctr\": s.ctr, \"boot\": s.boot, \"arq\": arq,\
+      \ \"report\": report}, s.inner))\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    key_file: '"node.key"'
+    max_frame: '256'
+    maxoutbuf: '0'
+    min_frame: '64'
+    minoutbuf: '0'
+    own_id: own_id
+    project_dir: project_dir
+    verbose: 'True'
+  states:
+    _io_cache: ('Frame Builder (seal)', 'blk', [('own_id', '1'), ('key_file', "'node.key'"),
+      ('min_frame', '64'), ('max_frame', '256'), ('verbose', 'True'), ('project_dir',
+      "''")], [('req', 'message', 1)], [('sealed', 'message', 1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 112.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_7
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nText MAC - text send/receive + ACK handling   (GNU Radio\
+      \ Embedded Python Block)\n(merges the \"Text RX / stop-and-wait\" and \"ACK\
+      \ handler\" blocks: they share the same\nper-peer state and are tiny)\n\nPorts\n\
+      -----\n  in  msg 'frames'  <- Deframer 'frames'      (PDU: meta typ/src/dst/seq/boot/ctr/mode/qual,\
+      \ DATA)\n  in  msg 'status'  <- TX Scheduler 'status'  ({\"event\": \"delivered\"\
+      |\"failed\", \"peer\", \"seq\", ...})\n  in  msg 'tx'      <- optional, for\
+      \ tests / other blocks: PDU meta {\"dst\": id}, data = UTF-8 text\n  out msg\
+      \ 'req'     -> Frame Builder 'req'    (typ/dst/seq/arq + data)\n  out msg 'ctrl'\
+      \    -> TX Scheduler 'ctrl'    ({\"type\": \"acked\", \"peer\", \"seq\", \"\
+      qual\"})\n  out msg 'rx_text' -> (Stage 7 dashboard)    PDU meta {\"src\", \"\
+      seq\"}, data = text\n  out msg 'result'  -> Peer Manager 'result'  {\"kind\"\
+      : \"text\", \"event\": \"delivered\"|\"failed\"|\n                         \
+      \                      \"rejected\", \"peer\", \"seq\", \"tries\", \"rtt\",\
+      \ \"reason\"}\n  out msg 'log'     -> Peer Manager 'log'     text line (used\
+      \ instead of the own console\n                                             \
+      \  when console=False)\n\nWhat it does\n  * send: per-peer queue, ONE message\
+      \ in flight per peer (stop-and-wait), sequence\n    numbers 1,2,3... per peer.\
+      \ Frames are sent with arq=1, so the scheduler retransmits\n    until the ACK\
+      \ arrives or max_retries is reached.\n  * texts of ANY length: a text longer\
+      \ than one frame is split into numbered fragments\n    (header MSG_ID | INDEX\
+      \ | COUNT, see arq.py), each sent as its own TEXT frame with its own\n    SEQ,\
+      \ ACK and retransmissions, one after the other. ONE result per message. The\
+      \ receiver\n    reassembles them and shows the text once, complete. Short texts\
+      \ are sent as before.\n  * receive TEXT: show it unless it is a duplicate (same\
+      \ SEQ, same sender BOOT); ALWAYS\n    answer with an ACK frame (TYPE 4, KIND\
+      \ 0, SEQ = acknowledged seq, QUAL = how many of\n    the last frames this node\
+      \ heard were damaged).\n  * receive ACK: tell the scheduler to stop retransmitting.\n\
+      \  * other types (file, hello) are ignored here (added in later stages).\n\n\
+      Console (console=True): a terminal window opens when the flowgraph starts.\n\
+      \    type:  <2-digit receiver id> <message>      e.g.   02 hello there\nReceived\
+      \ messages, delivery results and errors are printed in the same window.\nWith\
+      \ the Peer Manager (Stage 5) run this block with console=False: the Peer Manager\
+      \ sends\ntext through the 'tx' port, reads 'result' (one item per peer in flight,\
+      \ so every result\nbelongs to the item it just sent) and shows everything that\
+      \ this block says via 'log'.\nA message that cannot be queued (too long, bad\
+      \ id) is answered with event \"rejected\".\nRestarted peers: TextRx resets by\
+      \ itself when it sees a new BOOT. TextTx is NOT reset: a\ntext in flight is\
+      \ retransmitted unchanged by the scheduler and the restarted peer accepts it.\n\
+      \nParameters: own_id, max_frame (must equal the Frame Builder), console, verbose\n\
+      \"\"\"\n\nimport os\nimport sys\n\nimport queue\nimport secrets\nimport shutil\n\
+      import subprocess\nimport tempfile\nimport threading\nimport time\nfrom multiprocessing.connection\
+      \ import Listener\n\nimport pmt\nfrom gnuradio import gr\n\n\ndef _load_project(project_dir):\n\
+      \    \"\"\"Put the project folder on sys.path and import the project modules.\n\
+      \n    Called from __init__, not at the top of the file: GRC reads this code\
+      \ before any\n    parameter exists, so a top-level import of a project module\
+      \ fails with\n    \"Can't interpret source code: No module named ...\" when\
+      \ the folder isn't on the path.\n    An empty project_dir falls back to $SDR_PROJECT,\
+      \ then ~/sdr_project.\n    \"\"\"\n    global PROJECT_DIR, arq, P, make_pdu,\
+      \ parse_pdu\n    PROJECT_DIR = os.path.abspath(os.path.expanduser(\n       \
+      \ str(project_dir) or os.environ.get(\"SDR_PROJECT\", \"~/sdr_project\")))\n\
+      \    for _p in (os.getcwd(), PROJECT_DIR):\n        if _p not in sys.path:\n\
+      \            sys.path.insert(0, _p)\n    try:\n        import arq\n        import\
+      \ frame as P\n        from pdu_util import make_pdu, parse_pdu\n    except ImportError\
+      \ as e:\n        if str(project_dir):\n            raise ImportError(\"%s  (is\
+      \ project_dir = %r the folder with the project .py files?)\"\n             \
+      \                 % (e, PROJECT_DIR)) from e\n        return False        #\
+      \ no folder given and none found: see the note in __init__\n    return True\n\
+      \n\n_HELPER = r'''\nimport os, sys, threading\nfrom multiprocessing.connection\
+      \ import Client\naddr, key = sys.argv[1], bytes.fromhex(sys.argv[2])\ntry:\n\
+      \    conn = Client(addr, family=\"AF_UNIX\", authkey=key)\nexcept Exception\
+      \ as exc:\n    print(\"Could not connect to flowgraph:\", exc); input(\"Press\
+      \ Enter to close\"); sys.exit(1)\ninfo = conn.recv()\nprint(\"==== TEXT console\
+      \ - node %02d ====\" % info[\"own\"])\nprint(\"type:  <2-digit receiver id>\
+      \ <message>    e.g.  02 hello there\")\nprint(\"any length: texts longer than\
+      \ %d bytes are sent in numbered parts\\n\" % info[\"max_text\"])\ndef printer():\n\
+      \    while True:\n        try:\n            line = conn.recv()\n        except\
+      \ (EOFError, OSError):\n            print(\"\\n[flowgraph stopped]\"); os._exit(0)\n\
+      \        print(\"\\r\" + line + \"\\n> \", end=\"\", flush=True)\nthreading.Thread(target=printer,\
+      \ daemon=True).start()\nwhile True:\n    try:\n        s = input(\"> \").strip()\n\
+      \    except (EOFError, KeyboardInterrupt):\n        break\n    if not s:\n \
+      \       continue\n    parts = s.split(None, 1)\n    if len(parts) < 2 or not\
+      \ parts[0].isdigit():\n        print(\"usage: <receiver id> <message>\"); continue\n\
+      \    try:\n        conn.send({\"dst\": int(parts[0]), \"msg\": parts[1]})\n\
+      \    except (EOFError, OSError):\n        print(\"[flowgraph stopped]\"); break\n\
+      '''\n\n_TERMINALS = [\n    lambda cmd: [\"gnome-terminal\", \"--\"] + cmd,\n\
+      \    lambda cmd: [\"konsole\", \"-e\"] + cmd,\n    lambda cmd: [\"xfce4-terminal\"\
+      , \"--command\", \" \".join(cmd)],\n    lambda cmd: [\"lxterminal\", \"-e\"\
+      ] + cmd,\n    lambda cmd: [\"mate-terminal\", \"-e\", \" \".join(cmd)],\n  \
+      \  lambda cmd: [\"xterm\", \"-e\"] + cmd,\n    lambda cmd: [\"x-terminal-emulator\"\
+      , \"-e\"] + cmd,\n]\n\n\ndef spawn_terminal(cmd, tag):\n    for build in _TERMINALS:\n\
+      \        full = build(cmd)\n        if shutil.which(full[0]) is None:\n    \
+      \        continue\n        try:\n            proc = subprocess.Popen(full)\n\
+      \            print(f\"[{tag}] opened terminal using '{full[0]}'\")\n       \
+      \     return proc\n        except Exception:\n            continue\n    print(f\"\
+      [{tag}] WARNING: no terminal emulator found. Run manually:\\n    \" + \" \"\
+      .join(cmd))\n    return None\n\n\nclass blk(gr.basic_block):\n\n    def __init__(self,\
+      \ own_id=1, max_frame=256, console=True, verbose=True, project_dir=\"\"):\n\
+      \        if not _load_project(project_dir):\n            # GRC builds the block\
+      \ once with default parameters just to read its ports.\n            # Without\
+      \ the project folder, give it the ports only (the block does nothing).\n   \
+      \         gr.basic_block.__init__(self, name='Text MAC (stop-and-wait)', in_sig=None,\
+      \ out_sig=None)\n            for _p in ('frames', 'status', 'tx'):\n       \
+      \         self.message_port_register_in(pmt.intern(_p))\n            for _p\
+      \ in ('req', 'ctrl', 'rx_text', 'result', 'log'):\n                self.message_port_register_out(pmt.intern(_p))\n\
+      \            print(\"[%s] project modules not found: set project_dir\" % 'Text\
+      \ MAC (stop-and-wait)')\n            return\n        gr.basic_block.__init__(self,\
+      \ name=\"Text MAC (stop-and-wait)\", in_sig=None, out_sig=None)\n        self.own_id\
+      \ = int(own_id)\n        self.max_text = P.max_text_bytes(int(max_frame))\n\
+      \        self.console = bool(console)\n        self.verbose = bool(verbose)\n\
+      \        self.tx = arq.TextTx(self.own_id, self.max_text)\n        self.rx =\
+      \ arq.TextRx()\n        self.reasm = arq.Reassembler()\n        self._lock =\
+      \ threading.Lock()\n        self._out = queue.Queue()\n        self._stop_evt\
+      \ = threading.Event()\n        self._listener = None\n        self._term = None\n\
+      \        self._tmp = None\n\n        for p, h in ((\"frames\", self._on_frames),\
+      \ (\"status\", self._on_status), (\"tx\", self._on_tx)):\n            self.message_port_register_in(pmt.intern(p))\n\
+      \            self.set_msg_handler(pmt.intern(p), h)\n        for p in (\"req\"\
+      , \"ctrl\", \"rx_text\", \"result\", \"log\"):\n            self.message_port_register_out(pmt.intern(p))\n\
+      \n    # ------------------------------------------------------------ lifecycle\
+      \ / console\n    def start(self):\n        self._stop_evt.clear()\n        if\
+      \ self.console:\n            self._tmp = tempfile.mkdtemp(prefix=\"text_mac_\"\
+      )\n            sock = os.path.join(self._tmp, \"c.sock\")\n            helper\
+      \ = os.path.join(self._tmp, \"console.py\")\n            with open(helper, \"\
+      w\") as f:\n                f.write(_HELPER)\n            key = secrets.token_bytes(16)\n\
+      \            self._listener = Listener(sock, family=\"AF_UNIX\", authkey=key)\n\
+      \            threading.Thread(target=self._serve, daemon=True).start()\n   \
+      \         self._term = spawn_terminal([sys.executable, helper, sock, key.hex()],\
+      \ \"TEXT MAC\")\n        print(f\"[TEXT] node {self.own_id:02d} started ({self.max_text}\
+      \ bytes per frame, \"\n              f\"longer texts are split into numbered\
+      \ parts)\")\n        return True\n\n    def stop(self):\n        self._stop_evt.set()\n\
+      \        try:\n            if self._listener:\n                self._listener.close()\n\
+      \        except Exception:\n            pass\n        if self._term is not None:\n\
+      \            try:\n                self._term.terminate()\n            except\
+      \ Exception:\n                pass\n        if self._tmp:\n            shutil.rmtree(self._tmp,\
+      \ ignore_errors=True)\n        return True\n\n    def _serve(self):\n      \
+      \  while not self._stop_evt.is_set():\n            try:\n                conn\
+      \ = self._listener.accept()\n            except Exception:\n               \
+      \ return\n            dead = threading.Event()\n            try:\n         \
+      \       conn.send({\"own\": self.own_id, \"max_text\": self.max_text})\n   \
+      \             threading.Thread(target=self._reader, args=(conn, dead), daemon=True).start()\n\
+      \                while not self._stop_evt.is_set() and not dead.is_set():\n\
+      \                    try:\n                        line = self._out.get(timeout=0.2)\n\
+      \                    except queue.Empty:\n                        continue\n\
+      \                    try:\n                        conn.send(line)\n       \
+      \             except (EOFError, OSError):\n                        self._out.put(line)\n\
+      \                        break\n            except (EOFError, OSError):\n  \
+      \              pass\n\n    def _reader(self, conn, dead):\n        while not\
+      \ self._stop_evt.is_set():\n            try:\n                req = conn.recv()\n\
+      \            except (EOFError, OSError):\n                break\n          \
+      \  try:\n                self.send_text(int(req[\"dst\"]), str(req[\"msg\"]))\n\
+      \            except Exception as exc:\n                self._show(f\"ERROR:\
+      \ {exc}\")\n        dead.set()\n\n    def _show(self, text):\n        line =\
+      \ f\"[{time.strftime('%H:%M:%S')}] {text}\"\n        print(f\"[TEXT] {line}\"\
+      )\n        if self.console:\n            self._out.put(line)               \
+      \        # own terminal window\n        else:\n            self.message_port_pub(pmt.intern(\"\
+      log\"), pmt.intern(text))   # Peer Manager console\n\n    def _result(self,\
+      \ event, peer, **kw):\n        d = {\"kind\": \"text\", \"event\": event, \"\
+      peer\": int(peer)}\n        d.update(kw)\n        self.message_port_pub(pmt.intern(\"\
+      result\"), pmt.to_pmt(d))\n\n    # ------------------------------------------------------------\
+      \ sending\n    def send_text(self, peer, text):\n        \"\"\"Queue a message\
+      \ (called from the console thread or the 'tx' port).\"\"\"\n        with self._lock:\n\
+      \            err = self.tx.enqueue(peer, text.encode(\"utf-8\"))\n        if\
+      \ err:\n            self._show(f\"not sent: {err}\")\n            self._result(\"\
+      rejected\", peer, reason=err)\n            return\n        self._pump()\n\n\
+      \    def _on_tx(self, msg):\n        try:\n            meta, data = parse_pdu(msg)\n\
+      \            self.send_text(int(meta[\"dst\"]), data.decode(\"utf-8\", \"replace\"\
+      ))\n        except (KeyError, ValueError) as exc:\n            print(f\"[TEXT]\
+      \ bad tx request: {exc}\")\n\n    def _pump(self):\n        with self._lock:\n\
+      \            ready = [(peer, seq, data, self.tx.fragments(peer)) for peer, seq,\
+      \ data\n                     in self.tx.take_ready()]\n        for peer, seq,\
+      \ data, frag in ready:\n            self.message_port_pub(pmt.intern(\"req\"\
+      ), make_pdu(\n                {\"typ\": P.TYPE_TEXT, \"dst\": peer, \"seq\"\
+      : seq, \"arq\": 1, \"report\": 1}, data))\n            if self.verbose:\n  \
+      \              part = f\" part {frag[0] + 1}/{frag[1]}\" if frag and frag[1]\
+      \ > 1 else \"\"\n                print(f\"[TEXT] sending to {peer:02d} seq={seq}{part}\
+      \ ({len(data)} bytes)\")\n\n    def _on_status(self, msg):\n        d = pmt.to_python(msg)\n\
+      \        if not isinstance(d, dict):\n            return\n        if d.get(\"\
+      event\") not in (\"delivered\", \"failed\") or int(d.get(\"typ\", 0)) != P.TYPE_TEXT:\n\
+      \            return                                   # file frames / \"sent\"\
+      \ reports are not ours\n        peer, seq = int(d[\"peer\"]), int(d[\"seq\"\
+      ])\n        with self._lock:\n            cur = self.tx.inflight.get(peer)\n\
+      \            ours = cur is not None and cur[0] == seq\n            frag = self.tx.fragments(peer)\n\
+      \            matched = self.tx.on_status(peer, seq, d[\"event\"])\n        if\
+      \ ours and not matched:                     # a part of a long text arrived:\
+      \ next part\n            self._pump()\n            return\n        if matched:\n\
+      \            if frag and frag[1] > 1 and d[\"event\"] == \"failed\":\n     \
+      \           self._show(f\"-> {peer:02d}: long text FAILED at part {frag[0] +\
+      \ 1}/{frag[1]}\")\n            self._result(d[\"event\"], peer, seq=seq, tries=int(d[\"\
+      tries\"]),\n                         rtt=float(d.get(\"rtt\", -1.0)))\n    \
+      \        if d[\"event\"] == \"delivered\":\n                rtt = f\", {d['rtt']*1000:.0f}\
+      \ ms\" if d.get(\"rtt\", -1) >= 0 else \"\"\n                self._show(f\"\
+      -> {peer:02d}: delivered (try {d['tries']}{rtt})\")\n            else:\n   \
+      \             self._show(f\"-> {peer:02d}: FAILED after {d['tries']} tries -\
+      \ no ACK\")\n            self._pump()\n\n    # ------------------------------------------------------------\
+      \ receiving\n    def _on_frames(self, msg):\n        try:\n            meta,\
+      \ data = parse_pdu(msg)\n            typ, src = int(meta[\"typ\"]), int(meta[\"\
+      src\"])\n            seq, boot, qual = int(meta[\"seq\"]), int(meta[\"boot\"\
+      ]), int(meta.get(\"qual\", 0))\n        except (KeyError, ValueError) as exc:\n\
+      \            print(f\"[TEXT] bad frame PDU: {exc}\")\n            return\n\n\
+      \        if typ == P.TYPE_TEXT:\n            with self._lock:\n            \
+      \    new = self.rx.on_text(src, boot, seq)\n            full = data\n      \
+      \      if new and arq.is_fragment(data):          # part of a long text\n  \
+      \              with self._lock:\n                    full = self.reasm.add(src,\
+      \ boot, data, time.monotonic())\n                    got, count = self.reasm.progress(src,\
+      \ boot, data)\n                if full is None and self.verbose:\n         \
+      \           print(f\"[TEXT] from {src:02d}: part {got}/{count} of a long text\"\
+      )\n            if new and full is not None:\n                text = full.decode(\"\
+      utf-8\", \"replace\")\n                self._show(f\"from {src:02d}: {text}\"\
+      )\n                self.message_port_pub(pmt.intern(\"rx_text\"),\n        \
+      \                              make_pdu({\"src\": src, \"seq\": seq}, full))\n\
+      \            elif self.verbose:\n                print(f\"[TEXT] duplicate from\
+      \ {src:02d} seq={seq} - not shown, re-ACKing\")\n            self.message_port_pub(pmt.intern(\"\
+      req\"), make_pdu(\n                {\"typ\": P.TYPE_ACK, \"dst\": src, \"seq\"\
+      : seq, \"arq\": 0},\n                P.pack_ack(P.ACK_TEXT, 0, 0, 0, qual)))\n\
+      \        elif typ == P.TYPE_ACK:\n            try:\n                kind, _,\
+      \ _, _, peer_qual = P.unpack_ack(data)\n            except P.FrameError:\n \
+      \               return\n            if kind == P.ACK_TEXT:\n               \
+      \ self.message_port_pub(pmt.intern(\"ctrl\"), pmt.to_pmt(\n                \
+      \    {\"type\": \"acked\", \"peer\": src, \"seq\": seq, \"qual\": peer_qual}))\n\
+      \n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    console: 'True'
+    max_frame: '256'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    own_id: own_id
+    project_dir: project_dir
+    verbose: 'True'
+  states:
+    _io_cache: ('Text MAC (stop-and-wait)', 'blk', [('own_id', '1'), ('max_frame',
+      '256'), ('console', 'True'), ('verbose', 'True'), ('project_dir', "''")], [('status',
+      'message', 1), ('tx', 'message', 1), ('frames', 'message', 1)], [('log', 'message',
+      1), ('result', 'message', 1), ('rx_text', 'message', 1), ('ctrl', 'message',
+      1), ('req', 'message', 1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [616, 520.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_8
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nTX Scheduler   (GNU Radio Embedded Python Block)  -  the\
+      \ ONLY gate to the radio\n\nPorts\n-----\n  in  msg 'sealed'    <- Frame Builder\
+      \ 'sealed'   (PDU: meta mode/typ/dst/seq/arq, INNER)\n  in  msg 'cs'       \
+      \ <- Channel Sensor 'cs'      ({\"busy\": bool, \"db\": float})\n  in  msg 'ctrl'\
+      \      <- Text MAC 'ctrl'          ({\"type\": \"acked\", \"peer\", \"seq\"\
+      , \"qual\"})\n  in  msg 'fec'       <- Link Adapter 'fec'       ({\"peer\":\
+      \ id, \"on\": bool}); peer 0 = default for\n                               \
+      \                   every peer without its own setting (Stage 6)\n  out msg\
+      \ 'pdus'      -> PDU to Tagged Stream     (on-air bytes: 7E ... 7E)\n  out msg\
+      \ 'tx_active' -> Channel Sensor 'tx_active' ({\"duration\": seconds})\n  out\
+      \ msg 'status'    -> Text MAC / File MAC 'status'  ({\"event\": \"delivered\"\
+      |\"failed\"|\"sent\", ...})\n  out msg 'stats'     -> Dashboard 'sched'    \
+      \    JSON PDU once a second: queue depths per class, tx /\n                \
+      \                                 retx / delivered / failed / deferred counters,\
+      \ srtt, rto\n\nBehaviour (all logic is in txsched.py)\n  * priority classes:\
+      \ ACK (fast path, no carrier sensing, SIFS delay) > high (text,\n    hello)\
+      \ > low (file chunks)\n  * non-persistent CSMA/CA: random back-off, ONE channel\
+      \ sense at the end of it,\n    busy -> new (larger) back-off\n  * stop-and-wait\
+      \ retransmission for frames submitted with arq=1 (stored bytes are\n    re-sent\
+      \ unchanged), RTO from measured round-trip time\n  * to-air step (FEC + byte\
+      \ stuffing + flags) is done here at every transmit: if FEC is on for\n    the\
+      \ frame's peer, the STORED sealed INNER is encoded with fec.encode and MODE.FEC\
+      \ is set,\n    so a retransmission picks up the CURRENT FEC state without being\
+      \ re-encrypted\n  * tells the Channel Sensor how long our own transmission lasts\n\
+      \nParameters (GRC variables are fine: samp_rate, sps, tx_buffer ...)\n  slot_time,\
+      \ sifs               seconds (slot >= 10 ms because of Pluto latency)\n  cw_high_min/max,\
+      \ cw_low_min/max   back-off window in slots\n  low_gap                     \
+      \  s of guaranteed idle air after every LOW (file) burst before\n          \
+      \                      the next LOW frame may start contending (Stage 5); HIGH\
+      \ frames\n                                (text, hello) are never held back\
+      \ by it\n  ack_timeout                   initial RTO (s); min_rto / max_rto\
+      \ clamp the estimate\n  max_retries                   retransmissions before\
+      \ \"failed\"\n  max_defer                     s of deferring before sending\
+      \ anyway\n  samp_rate, sps, buffer_size   must match the radio chain; buffer_size\
+      \ must equal\n                                the PlutoSDR Sink buffer AND the\
+      \ Burst Padder buffer\n  preamble_bytes, postamble_bytes   sizes used by the\
+      \ Stream-to-Tagged-Stream blocks\n  fec_enable                    False = never\
+      \ use FEC even if the Link Adapter asks for it\n  tx_margin                \
+      \     extra seconds of hardware latency after the burst\n  verbose\n\"\"\"\n\
+      \nimport os\nimport sys\n\nimport threading\nimport time\n\nimport pmt\nfrom\
+      \ gnuradio import gr\n\n\ndef _load_project(project_dir):\n    \"\"\"Put the\
+      \ project folder on sys.path and import the project modules.\n\n    Called from\
+      \ __init__, not at the top of the file: GRC reads this code before any\n   \
+      \ parameter exists, so a top-level import of a project module fails with\n \
+      \   \"Can't interpret source code: No module named ...\" when the folder isn't\
+      \ on the path.\n    An empty project_dir falls back to $SDR_PROJECT, then ~/sdr_project.\n\
+      \    \"\"\"\n    global PROJECT_DIR, adaptive, fec_mod, P, S, make_json, make_pdu,\
+      \ parse_pdu\n    PROJECT_DIR = os.path.abspath(os.path.expanduser(\n       \
+      \ str(project_dir) or os.environ.get(\"SDR_PROJECT\", \"~/sdr_project\")))\n\
+      \    for _p in (os.getcwd(), PROJECT_DIR):\n        if _p not in sys.path:\n\
+      \            sys.path.insert(0, _p)\n    try:\n        import adaptive\n   \
+      \     import fec as fec_mod\n        import frame as P\n        import txsched\
+      \ as S\n        from pdu_util import make_json, make_pdu, parse_pdu\n    except\
+      \ ImportError as e:\n        if str(project_dir):\n            raise ImportError(\"\
+      %s  (is project_dir = %r the folder with the project .py files?)\"\n       \
+      \                       % (e, PROJECT_DIR)) from e\n        return False   \
+      \     # no folder given and none found: see the note in __init__\n    return\
+      \ True\n\n\nclass blk(gr.basic_block):\n\n    def __init__(self, slot_time=0.010,\
+      \ sifs=0.005,\n                 cw_high_min=2, cw_high_max=8, cw_low_min=16,\
+      \ cw_low_max=64, low_gap=0.05,\n                 ack_timeout=0.8, min_rto=0.3,\
+      \ max_rto=3.0, max_retries=8, max_defer=5.0,\n                 samp_rate=1200000,\
+      \ sps=4, buffer_size=4096,\n                 preamble_bytes=48, postamble_bytes=16,\
+      \ tx_margin=0.03, verbose=True,\n                 fec_enable=True, project_dir=\"\
+      \"):\n        if not _load_project(project_dir):\n            # GRC builds the\
+      \ block once with default parameters just to read its ports.\n            #\
+      \ Without the project folder, give it the ports only (the block does nothing).\n\
+      \            gr.basic_block.__init__(self, name='TX Scheduler (CSMA/CA)', in_sig=None,\
+      \ out_sig=None)\n            for _p in ('sealed', 'cs', 'ctrl', 'fec'):\n  \
+      \              self.message_port_register_in(pmt.intern(_p))\n            for\
+      \ _p in ('pdus', 'tx_active', 'status', 'stats'):\n                self.message_port_register_out(pmt.intern(_p))\n\
+      \            print(\"[%s] project modules not found: set project_dir\" % 'TX\
+      \ Scheduler (CSMA/CA)')\n            return\n        gr.basic_block.__init__(self,\
+      \ name=\"TX Scheduler (CSMA/CA)\", in_sig=None, out_sig=None)\n        self.verbose\
+      \ = bool(verbose)\n        self.cfg = S.SchedConfig(\n            slot_time=float(slot_time),\
+      \ sifs=float(sifs),\n            cw_high=(int(cw_high_min), int(cw_high_max)),\n\
+      \            cw_low=(int(cw_low_min), int(cw_low_max)), low_gap=float(low_gap),\n\
+      \            init_rto=float(ack_timeout), min_rto=float(min_rto), max_rto=float(max_rto),\n\
+      \            max_retries=int(max_retries), max_defer=float(max_defer),\n   \
+      \         samp_rate=float(samp_rate), sps=int(sps), buffer_size=int(buffer_size),\n\
+      \            preamble_bytes=int(preamble_bytes), postamble_bytes=int(postamble_bytes),\n\
+      \            tx_margin=float(tx_margin))\n        self.policy = adaptive.FecPolicy()\n\
+      \        self.sch = S.Scheduler(self.cfg,\n                               fec_policy=self.policy\
+      \ if fec_enable else None,\n                               fec_encode=fec_mod.encode\
+      \ if fec_enable else None)\n        self._lock = threading.Lock()\n        self._stop\
+      \ = threading.Event()\n        self._thread = None\n\n        for p, h in ((\"\
+      sealed\", self._on_sealed), (\"cs\", self._on_cs), (\"ctrl\", self._on_ctrl),\n\
+      \                     (\"fec\", self._on_fec)):\n            self.message_port_register_in(pmt.intern(p))\n\
+      \            self.set_msg_handler(pmt.intern(p), h)\n        for p in (\"pdus\"\
+      , \"tx_active\", \"status\", \"stats\"):\n            self.message_port_register_out(pmt.intern(p))\n\
+      \n    # ------------------------------------------------------------ lifecycle\n\
+      \    def start(self):\n        self._stop.clear()\n        self._thread = threading.Thread(target=self._loop,\
+      \ daemon=True)\n        self._thread.start()\n        print(f\"[SCHED] started\
+      \ (slot {self.cfg.slot_time*1000:.0f} ms, \"\n              f\"buffer {self.cfg.buffer_size}\
+      \ samples)\")\n        return True\n\n    def stop(self):\n        self._stop.set()\n\
+      \        if self._thread is not None:\n            self._thread.join(timeout=1.0)\n\
+      \        return True\n\n    # ------------------------------------------------------------\
+      \ handlers\n    def _on_sealed(self, msg):\n        try:\n            meta,\
+      \ inner = parse_pdu(msg)\n            with self._lock:\n                self.sch.submit(meta,\
+      \ inner, time.monotonic())\n        except (KeyError, ValueError) as exc:\n\
+      \            print(f\"[SCHED] bad sealed frame: {exc}\")\n\n    def _on_cs(self,\
+      \ msg):\n        d = pmt.to_python(msg)\n        if isinstance(d, dict):\n \
+      \           with self._lock:\n                self.sch.set_channel(bool(d.get(\"\
+      busy\", False)), time.monotonic())\n\n    def _on_ctrl(self, msg):\n       \
+      \ d = pmt.to_python(msg)\n        if isinstance(d, dict) and d.get(\"type\"\
+      ) == \"acked\":\n            with self._lock:\n                self.sch.on_ack(int(d[\"\
+      peer\"]), int(d[\"seq\"]), time.monotonic(), d.get(\"qual\"))\n\n    def _on_fec(self,\
+      \ msg):\n        d = pmt.to_python(msg)\n        if not isinstance(d, dict)\
+      \ or \"peer\" not in d or \"on\" not in d:\n            return\n        peer,\
+      \ on = int(d[\"peer\"]), bool(d[\"on\"])\n        with self._lock:\n       \
+      \     before = self.policy.default if peer == 0 else self.policy(peer)\n   \
+      \         if peer == 0:\n                self.policy.set_default(on)\n     \
+      \       else:\n                self.policy.set(peer, on)\n        if on != before\
+      \ and self.verbose:\n            print(f\"[SCHED] FEC {'ON' if on else 'off'}\
+      \ for \"\n                  f\"{'all peers (default)' if peer == 0 else f'peer\
+      \ {peer:02d}'}\")\n\n    # ------------------------------------------------------------\
+      \ worker\n    def _loop(self):\n        last_stats = 0.0\n        while not\
+      \ self._stop.is_set():\n            now = time.monotonic()\n            with\
+      \ self._lock:\n                events = self.sch.tick(now)\n               \
+      \ snap = self.sch.snapshot() if now - last_stats >= 1.0 else None\n        \
+      \    if snap is not None:\n                last_stats = now\n              \
+      \  self.message_port_pub(pmt.intern(\"stats\"), make_json(snap))\n         \
+      \   for ev in events:\n                try:\n                    self._emit(ev)\n\
+      \                except Exception as exc:                  # never kill the\
+      \ scheduler thread\n                    print(f\"[SCHED] ERROR emitting {ev.kind}:\
+      \ {exc!r}\")\n            time.sleep(0.002)\n\n    def _emit(self, ev):\n  \
+      \      d = ev.data\n        if ev.kind == \"tx\":\n            # tell the sensor\
+      \ first, then hand the frame to the radio chain\n            self.message_port_pub(pmt.intern(\"\
+      tx_active\"), pmt.to_pmt({\"duration\": d[\"duration\"]}))\n            self.message_port_pub(pmt.intern(\"\
+      pdus\"), make_pdu({}, d[\"air\"]))\n            if self.verbose:\n         \
+      \       print(f\"[SCHED] TX {P.TYPE_NAMES[d['typ']]} ->{d['peer']:02x} seq={d['seq']}\
+      \ \"\n                      f\"try={d['try']} cls={d['cls']} fec={int(d['fec'])}\
+      \ \"\n                      f\"air={len(d['air'])}B busy-for={d['duration']*1000:.1f}ms\"\
+      )\n        elif ev.kind == \"status\":\n            self.message_port_pub(pmt.intern(\"\
+      status\"), pmt.to_pmt(dict(d)))\n            if self.verbose and d[\"event\"\
+      ] in (\"delivered\", \"failed\"):\n                print(f\"[SCHED] {d['event'].upper()}\
+      \ peer {d['peer']:02d} seq {d['seq']} \"\n                      f\"tries={d['tries']}\"\
+      \ + (f\" rtt={d['rtt']*1000:.0f}ms\" if d['rtt'] >= 0 else \"\"))\n        elif\
+      \ ev.kind == \"log\" and self.verbose:\n            print(f\"[SCHED] {d}\")\n"
+    ack_timeout: '0.8'
+    affinity: ''
+    alias: ''
+    buffer_size: tx_buffer
+    comment: ''
+    cw_high_max: '8'
+    cw_high_min: '2'
+    cw_low_max: '4'
+    cw_low_min: '1'
+    fec_enable: 'True'
+    low_gap: '0.005'
+    max_defer: '5.0'
+    max_retries: '8'
+    max_rto: '3.0'
+    maxoutbuf: '0'
+    min_rto: '0.3'
+    minoutbuf: '0'
+    postamble_bytes: '16'
+    preamble_bytes: '48'
+    project_dir: project_dir
+    samp_rate: '1200000'
+    sifs: '0.005'
+    slot_time: '0.01'
+    sps: '4'
+    tx_margin: '0.01'
+    verbose: 'True'
+  states:
+    _io_cache: ('TX Scheduler (CSMA/CA)', 'blk', [('slot_time', '0.01'), ('sifs',
+      '0.005'), ('cw_high_min', '2'), ('cw_high_max', '8'), ('cw_low_min', '16'),
+      ('cw_low_max', '64'), ('low_gap', '0.05'), ('ack_timeout', '0.8'), ('min_rto',
+      '0.3'), ('max_rto', '3.0'), ('max_retries', '8'), ('max_defer', '5.0'), ('samp_rate',
+      '1200000'), ('sps', '4'), ('buffer_size', '4096'), ('preamble_bytes', '48'),
+      ('postamble_bytes', '16'), ('tx_margin', '0.03'), ('verbose', 'True'), ('fec_enable',
+      'True'), ('project_dir', "''")], [('fec', 'message', 1), ('cs', 'message', 1),
+      ('sealed', 'message', 1), ('ctrl', 'message', 1)], [('stats', 'message', 1),
+      ('status', 'message', 1), ('tx_active', 'message', 1), ('pdus', 'message', 1)],
+      '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1312, 536.0]
+    rotation: 180
+    state: enabled
+- name: epy_block_9
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nChannel Sensor with TX gating   (GNU Radio Embedded Python\
+      \ Block)  - replaces the old sensor\n\nPorts\n-----\n  in  stream (complex)\
+      \ <- PlutoSDR Source output\n  in  msg 'tx_active'  <- TX Scheduler 'tx_active'\
+      \   ({\"duration\": seconds})\n  out msg 'cs'         -> TX Scheduler 'cs' \
+      \         ({\"busy\": bool, \"db\": float, \"masked\": bool})\n\nMeasures received\
+      \ power (dB re full scale) per chunk of samples. While our own\ntransmission\
+      \ is on the air (a tx_active message arrived less than `duration`\nseconds ago)\
+      \ the node would hear itself, so the sensor reports idle (\"masked\").\n\nCALIBRATE\
+      \ threshold_db (the old values 0 / -1 dB never triggered):\n  1. print_level=True.\
+      \ Start the flowgraph on a node with every other node silent.\n     Note the\
+      \ printed level (the noise floor, e.g. -45 dB).\n  2. Make another node transmit\
+      \ (or send a long file) and note the level (e.g. -25 dB).\n  3. Set threshold_db\
+      \ about halfway between the two, hysteresis_db 3.\n  4. Set print_level=False.\n\
+      Parameters: threshold_db, hysteresis_db, print_level, pub_interval (s)\n\"\"\
+      \"\n\nimport time\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\
+      \n\nclass blk(gr.sync_block):\n\n    def __init__(self, threshold_db=-35.0,\
+      \ hysteresis_db=3.0, print_level=True,\n                 pub_interval=0.02):\n\
+      \        gr.sync_block.__init__(self, name=\"Channel Sensor (CSMA, TX-gated)\"\
+      ,\n                               in_sig=[np.complex64], out_sig=None)\n   \
+      \     self.threshold_db = float(threshold_db)\n        self.hysteresis_db =\
+      \ float(hysteresis_db)\n        self.print_level = bool(print_level)\n     \
+      \   self.pub_interval = float(pub_interval)\n        self._busy = False\n  \
+      \      self._mask_until = 0.0\n        self._last_pub = 0.0\n        self._last_print\
+      \ = 0.0\n        self.message_port_register_out(pmt.intern(\"cs\"))\n      \
+      \  self.message_port_register_in(pmt.intern(\"tx_active\"))\n        self.set_msg_handler(pmt.intern(\"\
+      tx_active\"), self._on_tx_active)\n\n    def _on_tx_active(self, msg):\n   \
+      \     d = pmt.to_python(msg)\n        if isinstance(d, dict) and \"duration\"\
+      \ in d:\n            self._mask_until = max(self._mask_until, time.time() +\
+      \ float(d[\"duration\"]))\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        n = len(x)\n        if n == 0:\n      \
+      \      return 0\n        power = float(np.mean(x.real * x.real + x.imag * x.imag))\n\
+      \        db = float(10.0 * np.log10(power + 1e-20))\n        now = time.time()\n\
+      \        masked = now < self._mask_until\n\n        limit = self.threshold_db\
+      \ - (self.hysteresis_db if self._busy else 0.0)\n        busy = bool(db > limit)\
+      \ and not masked\n        if busy != self._busy or now - self._last_pub >= self.pub_interval:\n\
+      \            self._busy = busy\n            self._last_pub = now\n         \
+      \   self.message_port_pub(pmt.intern(\"cs\"),\n                            \
+      \      pmt.to_pmt({\"busy\": busy, \"db\": db, \"masked\": masked}))\n     \
+      \   if self.print_level and now - self._last_print > 1.0:\n            self._last_print\
+      \ = now\n            state = \"MASKED (own TX)\" if masked else (\"BUSY\" if\
+      \ busy else \"idle\")\n            print(f\"[CS] level {db:6.1f} dB  threshold\
+      \ {self.threshold_db:.1f} dB  -> {state}\")\n        return n\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    hysteresis_db: '3'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    print_level: 'True'
+    pub_interval: '0.02'
+    threshold_db: '-10'
+  states:
+    _io_cache: ('Channel Sensor (CSMA, TX-gated)', 'blk', [('threshold_db', '-35.0'),
+      ('hysteresis_db', '3.0'), ('print_level', 'True'), ('pub_interval', '0.02')],
+      [('0', 'complex', 1), ('tx_active', 'message', 1)], [('cs', 'message', 1)],
+      '', ['hysteresis_db', 'print_level', 'pub_interval', 'threshold_db'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [960, 1160.0]
+    rotation: 0
+    state: enabled
+- name: filter_fft_rrc_filter_0
+  id: filter_fft_rrc_filter
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha: '0.35'
+    comment: ''
+    decim: '1'
+    gain: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    ntaps: 11*sps
+    nthreads: '1'
+    samp_rate: samp_rate
+    sym_rate: samp_rate/sps
+    type: ccc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [256, 1636.0]
+    rotation: 0
+    state: enabled
+- name: iio_pluto_sink_0
+  id: iio_pluto_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    attenuation1: '0'
+    bandwidth: '2000000'
+    buffer_size: tx_buffer
+    comment: ''
+    cyclic: 'False'
+    filter: ''
+    filter_source: '''Auto'''
+    fpass: '0'
+    frequency: '868000000'
+    fstop: '0'
+    len_tag_key: ''
+    samplerate: samp_rate
+    type: fc32
+    uri: '''ip:192.168.1.10'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [672, 1196.0]
+    rotation: 0
+    state: enabled
+- name: iio_pluto_source_0
+  id: iio_pluto_source
+  parameters:
+    affinity: ''
+    alias: ''
+    bandwidth: '2000000'
+    bbdc: 'True'
+    buffer_size: 10*(preamble_size + 12 + max_payload + 4 + postamble_size) * 8 *
+      sps
+    comment: ''
+    filter: ''
+    filter_source: '''Auto'''
+    fpass: '0'
+    frequency: '868000000'
+    fstop: '0'
+    gain1: '''manual'''
+    len_tag_key: ''
+    manual_gain1: '52'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    quadrature: 'True'
+    rfdc: 'True'
+    samplerate: samp_rate
+    type: fc32
+    uri: '''ip:192.168.1.10'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [24, 1604.0]
+    rotation: 0
+    state: enabled
+- name: note_0
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: Receiver
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [24, 1512.0]
+    rotation: 0
+    state: enabled
+- name: note_1
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: transmitter
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [24, 240.0]
+    rotation: 0
+    state: enabled
+- name: note_1_0
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: channel_simulation
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [464, 1424.0]
+    rotation: 0
+    state: disabled
+- name: pdu_pdu_to_tagged_stream_0
+  id: pdu_pdu_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1456, 992.0]
+    rotation: 0
+    state: enabled
+- name: pdu_tagged_stream_to_pdu_0
+  id: pdu_tagged_stream_to_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [496, 2016.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_1_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: '[5, 0, 4, 3]'
+    label1: Real
+    label10: Signal 10
+    label2: Imag
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: Recovered Symbols
+    nconnections: '1'
+    size: '256'
+    srate: samp_rate/sps
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '3'
+    style3: '1'
+    style4: '3'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0.0'
+    tr_level: '0.01'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.1'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1.0'
+    ymin: '-1.0'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1176, 1712.0]
+    rotation: 0
+    state: enabled
+- name: virtual_sink_0
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: tx_packet
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [728, 1008.0]
+    rotation: 0
+    state: enabled
+- name: virtual_sink_0_0
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: header
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1336, 1240.0]
+    rotation: 0
+    state: true
+- name: virtual_sink_2_0
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: payload
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1608, 1136.0]
+    rotation: 0
+    state: true
+- name: virtual_sink_3
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: recovery
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1176, 1552.0]
+    rotation: 0
+    state: enabled
+- name: virtual_sink_4
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: rx_payload
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [912, 1920.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_0
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: tx_packet
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 1256.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_2
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: recovery
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [32, 1920.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_3
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: rx_payload
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [32, 2016.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_5
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: header
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 1000.0]
+    rotation: 0
+    state: true
+- name: virtual_source_6
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: payload
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 1032.0]
+    rotation: 0
+    state: true
+
+connections:
+- [blocks_repack_bits_bb_1, '0', pdu_tagged_stream_to_pdu_0, '0']
+- [blocks_stream_to_tagged_stream_0_0_0_0, '0', blocks_tagged_stream_mux_0, '0']
+- [blocks_stream_to_tagged_stream_0_0_0_0_0, '0', blocks_tagged_stream_mux_0, '3']
+- [blocks_tagged_stream_mux_0, '0', virtual_sink_0, '0']
+- [blocks_throttle2_0, '0', filter_fft_rrc_filter_0, '0']
+- [blocks_vector_source_x_0, '0', blocks_stream_to_tagged_stream_0_0_0_0, '0']
+- [blocks_vector_source_x_0_0, '0', blocks_stream_to_tagged_stream_0_0_0_0_0, '0']
+- [channels_channel_model_0, '0', blocks_throttle2_0, '0']
+- [digital_constellation_decoder_cb_1, '0', digital_diff_decoder_bb_0, '0']
+- [digital_constellation_modulator_0, '0', epy_block_3, '0']
+- [digital_correlate_access_code_xx_ts_0, '0', virtual_sink_4, '0']
+- [digital_costas_loop_cc_0, '0', qtgui_time_sink_x_1_0, '0']
+- [digital_costas_loop_cc_0, '0', virtual_sink_3, '0']
+- [digital_diff_decoder_bb_0, '0', digital_correlate_access_code_xx_ts_0, '0']
+- [digital_protocol_formatter_bb_0, '0', virtual_sink_0_0, '0']
+- [digital_symbol_sync_xx_0, '0', digital_costas_loop_cc_0, '0']
+- [epy_block_10, info, epy_block_13, info]
+- [epy_block_10, log, epy_block_11, log]
+- [epy_block_10, log, epy_block_13, log]
+- [epy_block_10, req, epy_block_6, req]
+- [epy_block_10, result, epy_block_11, result]
+- [epy_block_10, result, epy_block_13, result]
+- [epy_block_10, rx_file, epy_block_13, rx_file]
+- [epy_block_11, file, epy_block_10, send]
+- [epy_block_11, file, epy_block_13, sent]
+- [epy_block_11, req, epy_block_6, req]
+- [epy_block_11, status, epy_block_13, peers]
+- [epy_block_11, text, epy_block_13, sent]
+- [epy_block_11, text, epy_block_7, tx]
+- [epy_block_12, fec, epy_block_8, fec]
+- [epy_block_12, status, epy_block_13, link]
+- [epy_block_13, cmd, epy_block_11, user]
+- [epy_block_3, '0', channels_channel_model_0, '0']
+- [epy_block_3, '0', iio_pluto_sink_0, '0']
+- [epy_block_5, frames, epy_block_10, frames]
+- [epy_block_5, frames, epy_block_11, frames]
+- [epy_block_5, frames, epy_block_12, frames]
+- [epy_block_5, frames, epy_block_7, frames]
+- [epy_block_5, stats, epy_block_13, rx]
+- [epy_block_6, sealed, epy_block_8, sealed]
+- [epy_block_7, ctrl, epy_block_8, ctrl]
+- [epy_block_7, log, epy_block_11, log]
+- [epy_block_7, log, epy_block_13, log]
+- [epy_block_7, req, epy_block_6, req]
+- [epy_block_7, result, epy_block_11, result]
+- [epy_block_7, result, epy_block_13, result]
+- [epy_block_7, rx_text, epy_block_13, rx_text]
+- [epy_block_8, pdus, pdu_pdu_to_tagged_stream_0, pdus]
+- [epy_block_8, stats, epy_block_13, sched]
+- [epy_block_8, status, epy_block_10, status]
+- [epy_block_8, status, epy_block_12, sched]
+- [epy_block_8, status, epy_block_7, status]
+- [epy_block_8, tx_active, epy_block_9, tx_active]
+- [epy_block_9, cs, epy_block_13, cs]
+- [epy_block_9, cs, epy_block_8, cs]
+- [filter_fft_rrc_filter_0, '0', digital_symbol_sync_xx_0, '0']
+- [iio_pluto_source_0, '0', epy_block_9, '0']
+- [iio_pluto_source_0, '0', filter_fft_rrc_filter_0, '0']
+- [pdu_pdu_to_tagged_stream_0, '0', digital_protocol_formatter_bb_0, '0']
+- [pdu_pdu_to_tagged_stream_0, '0', virtual_sink_2_0, '0']
+- [pdu_tagged_stream_to_pdu_0, pdus, epy_block_5, pdus]
+- [virtual_source_0, '0', digital_constellation_modulator_0, '0']
+- [virtual_source_2, '0', digital_constellation_decoder_cb_1, '0']
+- [virtual_source_3, '0', blocks_repack_bits_bb_1, '0']
+- [virtual_source_5, '0', blocks_tagged_stream_mux_0, '1']
+- [virtual_source_6, '0', blocks_tagged_stream_mux_0, '2']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

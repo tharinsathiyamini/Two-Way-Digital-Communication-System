@@ -1,0 +1,1317 @@
+QSocketNotifier: Can only be used with threads started with QThread
+thread_body_wrapper :error: ERROR thread[thread-per-block[7]: <block Dashboard(13)>]: AttributeError: 'gnuradio.gr.gr_python.block_gateway' object has no attribute 'handler'
+
+At:
+  /usr/lib/python3/dist-packages/gnuradio/gr/gateway.py(133): __getattr__
+
+OO[LINK] adaptive FEC started, mode 'auto' (on >= 30%, off <= 10%, window 8)
+[SCHED] started (slot 10 ms, buffer 32768 samples)
+[DEFRAME] node 06 started
+[DASH] graphical dashboard: http://127.0.0.1:8080/
+[BUILD] node 06 started, boot id f21f19e5, crypto backend cryptography
+[TEXT MAC] opened terminal using 'x-terminal-emulator'
+[TEXT] node 06 started (max text 221 bytes)
+[PEERS] opened terminal using 'x-terminal-emulator'
+[FILE MAC] opened terminal using 'x-terminal-emulator'
+[DASHBOARD] opened terminal using 'x-terminal-emulator'
+[PEERS] node 06 started (ttl text 300 s, file 600 s, hello x3, beacon off)
+[FILE] node 06 started (window 8, chunk 23..215 bytes)
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[PEERS] HELLO -> all
+[BUILD] HELLO 06->ff seq=1 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO ->ff seq=1 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[CS] level  -40.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO_REPLY 05->06 seq=55 len=2B qual=0%
+[PEERS] [16:40:20] peer 05 is online (first contact)
+[PEERS] event ('online', 5)
+[CS] level  -37.7 dB  threshold 0.0 dB  -> idle
+[PEERS] HELLO -> all
+[BUILD] HELLO 06->ff seq=2 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO ->ff seq=2 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[DEFRAME] ok HELLO_REPLY 05->06 seq=56 len=2B qual=0%
+[CS] level  -33.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.5 dB  threshold 0.0 dB  -> idle
+[PEERS] HELLO -> all
+[BUILD] HELLO 06->ff seq=3 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO ->ff seq=3 try=1 cls=high fec=0 air=70B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=70B qual=0%
+[DEFRAME] ok HELLO_REPLY 05->06 seq=57 len=2B qual=0%
+[CS] level  -45.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -36.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -35.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -36.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -36.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -45.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -45.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -47.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[CS] level    0.6 dB  threshold 0.0 dB  -> BUSY
+[CS] level    0.6 dB  threshold 0.0 dB  -> BUSY
+[CS] level   -0.6 dB  threshold 0.0 dB  -> BUSY
+[CS] level   -1.4 dB  threshold 0.0 dB  -> BUSY
+[CS] level  -41.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO 08->ff seq=1 len=2B qual=0%
+[DEFRAME] stats drop_self=3 ok=4
+[PEERS] [16:42:27] peer 08 is online (first contact)
+[PEERS] event ('online', 8)
+[PEERS] HELLO_REPLY -> 08
+[BUILD] HELLO_REPLY 06->08 seq=4 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO_REPLY ->08 seq=4 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[CS] level  -43.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO 08->ff seq=2 len=2B qual=0%
+[PEERS] HELLO_REPLY -> 08
+[BUILD] HELLO_REPLY 06->08 seq=5 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO_REPLY ->08 seq=5 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO 08->ff seq=3 len=2B qual=0%
+[PEERS] HELLO_REPLY -> 08
+[BUILD] HELLO_REPLY 06->08 seq=6 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO_REPLY ->08 seq=6 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -47.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -45.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -36.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.6 dB  threshold 0.0 dB  -> idle
+[CS] level   -0.7 dB  threshold 0.0 dB  -> BUSY
+[CS] level    2.0 dB  threshold 0.0 dB  -> BUSY
+[CS] level    1.1 dB  threshold 0.0 dB  -> BUSY
+[CS] level    1.1 dB  threshold 0.0 dB  -> BUSY
+[CS] level  -46.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO 01->ff seq=1 len=2B qual=0%
+[DEFRAME] stats drop_addr=3 drop_self=6 ok=7
+[PEERS] [16:43:10] peer 01 is online (first contact)
+[PEERS] event ('online', 1)
+[DEFRAME] drop_addr (for 1) air=69B qual=0%
+[PEERS] HELLO_REPLY -> 01
+[BUILD] HELLO_REPLY 06->01 seq=7 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO_REPLY ->01 seq=7 try=1 cls=high fec=0 air=70B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=69B qual=0%
+[DEFRAME] ok HELLO 01->ff seq=2 len=2B qual=0%
+[CS] level  -39.7 dB  threshold 0.0 dB  -> idle
+[PEERS] HELLO_REPLY -> 01
+[BUILD] HELLO_REPLY 06->01 seq=8 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO_REPLY ->01 seq=8 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=69B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO 01->ff seq=3 len=2B qual=0%
+[PEERS] HELLO_REPLY -> 01
+[BUILD] HELLO_REPLY 06->01 seq=9 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO_REPLY ->01 seq=9 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=71B qual=0%
+[DEFRAME] drop_addr (for 1) air=69B qual=0%
+[CS] level  -40.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.3 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=86B qual=0%
+[DEFRAME] stats drop_addr=10 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level   -0.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -43.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -44.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -42.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -39.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] stats drop_addr=39 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[CS] level  -38.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -43.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -41.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -41.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -43.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -43.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -41.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] stats drop_addr=65 drop_self=9 ok=9
+[CS] level  -41.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -43.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -43.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=267B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -42.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -44.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -41.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -43.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=71B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -42.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -41.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] stats drop_addr=92 drop_self=9 ok=9
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -40.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -37.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=267B qual=0%
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -44.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -43.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -41.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[CS] level  -42.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -43.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] stats drop_addr=120 drop_self=9 ok=9
+[DEFRAME] drop_crc (CRC-32 mismatch) air=69B qual=5%
+[DEFRAME] drop_addr (for 1) air=263B qual=5%
+[CS] level  -38.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=5%
+[DEFRAME] drop_addr (for 1) air=262B qual=5%
+[CS] level   -6.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=5%
+[DEFRAME] drop_addr (for 1) air=263B qual=5%
+[DEFRAME] drop_addr (for 1) air=261B qual=5%
+[DEFRAME] drop_addr (for 1) air=261B qual=5%
+[CS] level  -45.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=5%
+[DEFRAME] drop_addr (for 1) air=263B qual=5%
+[CS] level   -1.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=5%
+[DEFRAME] drop_addr (for 8) air=69B qual=5%
+[DEFRAME] drop_addr (for 1) air=265B qual=5%
+[DEFRAME] drop_addr (for 1) air=262B qual=5%
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=70B qual=5%
+[DEFRAME] drop_addr (for 1) air=262B qual=5%
+[DEFRAME] drop_addr (for 1) air=264B qual=5%
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=5%
+[DEFRAME] drop_addr (for 8) air=69B qual=5%
+[CS] level  -39.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=5%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -42.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -35.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] stats drop_addr=147 drop_crc=1 drop_self=9 ok=9
+[CS] level  -39.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -41.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=71B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -38.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -42.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] stats drop_addr=177 drop_crc=1 drop_self=9 ok=9
+[CS] level  -39.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -39.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=71B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -41.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level   -1.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -40.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] stats drop_addr=205 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -42.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=133B qual=0%
+[DEFRAME] drop_addr (for 8) air=71B qual=0%
+[CS] level  -40.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -38.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.8 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=86B qual=0%
+[DEFRAME] stats drop_addr=210 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -40.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -37.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -38.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -38.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -41.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level   -4.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -44.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -37.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] stats drop_addr=238 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -38.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level   -1.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -39.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -43.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -38.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] stats drop_addr=266 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=267B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -40.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -41.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -39.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -39.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -39.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -38.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -37.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -39.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] stats drop_addr=293 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -38.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -38.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -42.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -43.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -44.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] stats drop_addr=318 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -41.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level   -0.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -13.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -38.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -38.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -38.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -39.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] stats drop_addr=346 drop_crc=1 drop_self=9 ok=9
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -42.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -39.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -43.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -42.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -42.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -45.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] stats drop_addr=373 drop_crc=1 drop_self=9 ok=9
+[CS] level  -42.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -43.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level   -0.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=71B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -42.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -42.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -43.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -43.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] stats drop_addr=397 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -45.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=208B qual=0%
+[CS] level  -43.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=208B qual=0%
+[DEFRAME] drop_addr (for 1) air=208B qual=0%
+[CS] level  -39.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=209B qual=0%
+[DEFRAME] drop_addr (for 1) air=208B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=210B qual=0%
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=209B qual=0%
+[DEFRAME] drop_addr (for 1) air=210B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[CS] level  -45.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=209B qual=0%
+[CS] level  -43.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=225B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -41.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[DEFRAME] drop_addr (for 1) air=225B qual=0%
+[CS] level  -42.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[DEFRAME] stats drop_addr=426 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=225B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[CS] level  -41.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[CS] level  -43.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=226B qual=0%
+[CS] level  -45.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=224B qual=0%
+[DEFRAME] drop_addr (for 1) air=239B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=242B qual=0%
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=243B qual=0%
+[DEFRAME] drop_addr (for 1) air=240B qual=0%
+[DEFRAME] drop_addr (for 1) air=241B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[CS] level  -40.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=242B qual=0%
+[CS] level  -41.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=240B qual=0%
+[DEFRAME] drop_addr (for 1) air=240B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=242B qual=0%
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=242B qual=0%
+[DEFRAME] drop_addr (for 1) air=241B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=241B qual=0%
+[DEFRAME] drop_addr (for 1) air=244B qual=0%
+[CS] level  -36.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=239B qual=0%
+[DEFRAME] drop_addr (for 1) air=240B qual=0%
+[CS] level  -40.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] stats drop_addr=455 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=240B qual=0%
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=257B qual=0%
+[DEFRAME] drop_addr (for 1) air=257B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=255B qual=0%
+[DEFRAME] drop_addr (for 1) air=256B qual=0%
+[CS] level  -44.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=257B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=257B qual=0%
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=257B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=257B qual=0%
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=257B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=258B qual=0%
+[DEFRAME] drop_addr (for 1) air=256B qual=0%
+[CS] level  -42.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=258B qual=0%
+[DEFRAME] drop_addr (for 1) air=256B qual=0%
+[CS] level  -41.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -41.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -42.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] stats drop_addr=482 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -43.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -44.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -45.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -43.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=266B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level   -3.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -42.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -43.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -44.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=267B qual=0%
+[CS] level  -45.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] stats drop_addr=510 drop_crc=1 drop_self=9 ok=9
+[CS] level  -43.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -42.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -46.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -44.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -45.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=71B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -44.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -44.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[CS] level  -45.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -41.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -42.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] stats drop_addr=537 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -43.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level   -7.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -42.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level   -5.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -44.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=70B qual=0%
+[CS] level  -41.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -45.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -42.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] stats drop_addr=564 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 8) air=71B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -40.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -43.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 8) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -43.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[DEFRAME] drop_addr (for 1) air=261B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -45.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=264B qual=0%
+[CS] level  -44.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -46.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[CS] level  -44.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=265B qual=0%
+[CS] level  -30.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -46.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=263B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[CS] level  -41.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] drop_addr (for 1) air=262B qual=0%
+[DEFRAME] stats drop_addr=588 drop_crc=1 drop_self=9 ok=9
+[CS] level  -47.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=523B qual=0%
+[DEFRAME] drop_addr (for 1) air=520B qual=0%
+[CS] level  -42.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=523B qual=0%
+[DEFRAME] drop_addr (for 1) air=527B qual=0%
+[DEFRAME] drop_addr (for 1) air=524B qual=0%
+[CS] level  -43.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=523B qual=0%
+[DEFRAME] drop_addr (for 1) air=521B qual=0%
+[CS] level  -43.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -46.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -45.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[CS] level  -39.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level  -44.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[CS] level  -45.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -46.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] stats drop_addr=603 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level  -44.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -43.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=304B qual=0%
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[CS] level  -45.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] drop_addr (for 1) air=304B qual=0%
+[CS] level  -45.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] drop_addr (for 1) air=303B qual=0%
+[CS] level  -45.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=526B qual=0%
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -39.6 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[CS] level  -42.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=303B qual=0%
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[DEFRAME] drop_addr (for 1) air=304B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -44.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] stats drop_addr=624 drop_crc=1 drop_self=9 ok=9
+[CS] level  -45.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[DEFRAME] drop_addr (for 1) air=309B qual=0%
+[CS] level  -42.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[CS] level  -44.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] drop_addr (for 1) air=309B qual=0%
+[DEFRAME] drop_addr (for 1) air=524B qual=0%
+[CS] level  -43.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level  -43.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=310B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -43.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=309B qual=0%
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[DEFRAME] stats drop_addr=645 drop_crc=1 drop_self=9 ok=9
+[CS] level  -45.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=303B qual=0%
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[CS] level  -44.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=303B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -46.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=526B qual=0%
+[DEFRAME] drop_addr (for 1) air=303B qual=0%
+[CS] level  -41.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=309B qual=0%
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[CS] level  -41.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[CS] level  -42.2 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[DEFRAME] drop_addr (for 1) air=312B qual=0%
+[CS] level  -41.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=310B qual=0%
+[CS] level  -42.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[DEFRAME] drop_addr (for 1) air=309B qual=0%
+[CS] level  -44.5 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=304B qual=0%
+[CS] level  -44.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=309B qual=0%
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level  -40.4 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[DEFRAME] stats drop_addr=664 drop_crc=1 drop_self=9 ok=9
+[DEFRAME] drop_addr (for 1) air=523B qual=0%
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level  -42.0 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -38.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=307B qual=0%
+[DEFRAME] drop_addr (for 1) air=303B qual=0%
+[CS] level  -41.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=308B qual=0%
+[CS] level    1.0 dB  threshold 0.0 dB  -> BUSY
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level   -0.1 dB  threshold 0.0 dB  -> BUSY
+[CS] level    1.1 dB  threshold 0.0 dB  -> BUSY
+[CS] level    1.1 dB  threshold 0.0 dB  -> BUSY
+[CS] level  -40.7 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO 01->ff seq=1 len=2B qual=0%
+[PEERS] [16:48:26] peer 01 restarted (new boot id) - per-peer state reset
+[PEERS] event ('restarted', 1)
+[DEFRAME] drop_addr (for 1) air=138B qual=0%
+[PEERS] HELLO_REPLY -> 01
+[BUILD] HELLO_REPLY 06->01 seq=10 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO_REPLY ->01 seq=10 try=1 cls=high fec=0 air=70B busy-for=57.3ms
+[DEFRAME] drop_addr (for 1) air=69B qual=0%
+[DEFRAME] drop_self (own transmission) air=70B qual=0%
+[CS] level  -43.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO 01->ff seq=2 len=2B qual=0%
+[DEFRAME] stats drop_addr=676 drop_crc=1 drop_self=10 ok=11
+[PEERS] HELLO_REPLY -> 01
+[BUILD] HELLO_REPLY 06->01 seq=11 ctr=0 data=2B inner=64B mode=0x04
+[SCHED] TX HELLO_REPLY ->01 seq=11 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=69B qual=0%
+[DEFRAME] drop_addr (for 1) air=135B qual=0%
+[CS] level  -40.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] ok HELLO 01->ff seq=3 len=2B qual=0%
+[DEFRAME] drop_addr (for 1) air=137B qual=0%
+[PEERS] HELLO_REPLY -> 01
+[BUILD] HELLO_REPLY 06->01 seq=12 ctr=0 data=2B inner=64B mode=0x04
+[DEFRAME] drop_addr (for 1) air=69B qual=0%
+[SCHED] TX HELLO_REPLY ->01 seq=12 try=1 cls=high fec=0 air=69B busy-for=57.3ms
+[DEFRAME] drop_self (own transmission) air=69B qual=0%
+[CS] level  -43.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.6 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.3 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=304B qual=0%
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[CS] level  -42.1 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level  -44.9 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=306B qual=0%
+[DEFRAME] drop_addr (for 1) air=521B qual=0%
+[CS] level  -42.8 dB  threshold 0.0 dB  -> idle
+[DEFRAME] drop_addr (for 1) air=305B qual=0%
+[CS] level  -40.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -31.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -34.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -34.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -31.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -30.1 dB  threshold 0.0 dB  -> idle
+[CS] level  -37.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -47.4 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.2 dB  threshold 0.0 dB  -> idle
+[CS] level  -39.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -41.5 dB  threshold 0.0 dB  -> idle
+[CS] level  -42.9 dB  threshold 0.0 dB  -> idle
+[CS] level  -44.7 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.0 dB  threshold 0.0 dB  -> idle
+[CS] level  -43.4 dB  threshold 0.0 dB  -> idle
